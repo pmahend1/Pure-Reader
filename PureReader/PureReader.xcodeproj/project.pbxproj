@@ -31,7 +31,6 @@
 		6ED1C6452B65E85A00391E5F /* PDFViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9E43662B63639A00AB6234 /* PDFViewModel.swift */; };
 		6ED1C6462B65E85C00391E5F /* BaseViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9E43682B6363D400AB6234 /* BaseViewModel.swift */; };
 		6ED1C6472B65E86000391E5F /* PDFControlView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9E43702B636ED800AB6234 /* PDFControlView.swift */; };
-		6ED1C6482B65E86500391E5F /* PDFDisplayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9E43612B63631200AB6234 /* PDFDisplayView.swift */; };
 		6ED1C64A2B65E9C900391E5F /* SharePDFDisplayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ED1C6492B65E9C900391E5F /* SharePDFDisplayView.swift */; };
 		6ED7DFA12B65D92200227F08 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6ED7DFA02B65D92200227F08 /* ShareViewController.swift */; };
 		6ED7DFA82B65D92200227F08 /* Share.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 6ED7DF9E2B65D92200227F08 /* Share.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -460,7 +459,6 @@
 				6ED7DFA12B65D92200227F08 /* ShareViewController.swift in Sources */,
 				6ED1C64A2B65E9C900391E5F /* SharePDFDisplayView.swift in Sources */,
 				6ED1C6462B65E85C00391E5F /* BaseViewModel.swift in Sources */,
-				6ED1C6482B65E86500391E5F /* PDFDisplayView.swift in Sources */,
 				6ED1C6472B65E86000391E5F /* PDFControlView.swift in Sources */,
 				6ED1C6442B65E81700391E5F /* PDFFile.swift in Sources */,
 				6ED1C6452B65E85A00391E5F /* PDFViewModel.swift in Sources */,
