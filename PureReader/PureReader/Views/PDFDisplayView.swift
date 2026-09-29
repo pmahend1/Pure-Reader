@@ -5,14 +5,12 @@
 //  Created by Prateek Mahendrakar on 1/25/24.
 //
 
-import PDFKit
 import SwiftUI
 
 struct PDFDisplayView: View {
+    private static let resultsPanelMaxHeight: CGFloat = 280
+
     @StateObject private var viewModel: PDFViewModel
-    @State private var searchResults = [PDFSelection]()
-    @State private var pdfDocument: PDFDocument?
-    @State private var currentResult: PDFSelection?
 
     init(pdfFile: PDFFile?) {
         _viewModel = StateObject(wrappedValue: .init(pdfFile: pdfFile))
@@ -20,48 +18,34 @@ struct PDFDisplayView: View {
 
     var body: some View {
         if let pdfFile = viewModel.pdfFile {
-            VStack {
-                HStack {
-                    TextField("Search", text: $viewModel.searchText)
-                        .textFieldStyle(RoundedBorderTextFieldStyle())
-                        .padding()
-                    Button("Next", systemImage: "arrow.right.circle") {
-                        if !searchResults.isEmpty {
-                            if let currentResultUnwrap = currentResult {
-                                let index = searchResults.firstIndex(of: currentResultUnwrap)
-                                if let index = index {
-                                    currentResult = searchResults[index]
-                                }
-                            }
-                        }
+            VStack(spacing: 0) {
+                if viewModel.isSearchVisible {
+                    PDFSearchBarView(viewModel: viewModel)
+                    if viewModel.searchText.isEmpty == false {
+                        PDFSearchResultsView(viewModel: viewModel)
+                            .frame(maxHeight: Self.resultsPanelMaxHeight)
                     }
-                    Button("Search", systemImage: "magnifyingglass.circle.fill") {
-                        searchPDF()
-                    }
-                    .padding()
+                    Divider()
                 }
-                Text("\(searchResults.count) results")
-                    .font(.footnote)
-
-                PDFControlView(pdfDocument: pdfDocument, searchResults: searchResults, currentResult: currentResult)
-                    .onAppear {
-                        pdfDocument = PDFDocument(url: pdfFile.url)
-                    }
-                    .navigationTitle("\(pdfFile.fileName)")
-                    .navigationBarTitleDisplayMode(.inline)
+                PDFControlView(pdfDocument: viewModel.document,
+                               highlightedSelections: viewModel.highlightedSelections,
+                               focusedSelection: viewModel.focusedSelection)
             }
-
+            .navigationTitle(pdfFile.fileName)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button { viewModel.toggleSearch() } label: {
+                        Image(systemName: viewModel.isSearchVisible ? "xmark.circle" : "magnifyingglass")
+                    }
+                    .accessibilityLabel(viewModel.isSearchVisible ? "Close search" : "Search")
+                }
+            }
+            .onAppear { viewModel.loadDocumentIfNeeded() }
+            .onDisappear { viewModel.cancelSearch() }
         } else {
             Text("Invalid URL")
         }
-    }
-
-    func searchPDF() {
-        guard let document = pdfDocument else { return }
-        searchResults.removeAll()
-
-        let selections = document.findString(viewModel.searchText, withOptions: .caseInsensitive)
-        searchResults.append(contentsOf: selections)
     }
 }
 

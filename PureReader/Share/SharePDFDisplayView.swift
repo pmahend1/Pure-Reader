@@ -10,7 +10,6 @@ import SwiftUI
 
 struct SharePDFDisplayView: View {
     @StateObject private var viewModel: PDFViewModel
-    @State private var pdfDocument: PDFDocument?
     private var shareViewController: ShareViewController
 
     init(pdfFile: PDFFile?, shareViewController: ShareViewController) {
@@ -21,7 +20,7 @@ struct SharePDFDisplayView: View {
     var body: some View {
         if let pdfFile = viewModel.pdfFile {
             NavigationStack {
-                PDFControlView(pdfDocument: pdfDocument, searchResults: viewModel.searchResults)
+                PDFControlView(pdfDocument: viewModel.document)
                     .navigationTitle("\(pdfFile.fileName)")
                     .navigationBarTitleDisplayMode(.inline)
                     .toolbar {
@@ -30,7 +29,7 @@ struct SharePDFDisplayView: View {
                         }
                     }
                     .onAppear {
-                        pdfDocument = PDFDocument(url: pdfFile.url)
+                        viewModel.loadDocumentIfNeeded()
                     }
             }
 
