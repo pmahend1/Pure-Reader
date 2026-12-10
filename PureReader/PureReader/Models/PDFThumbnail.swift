@@ -11,7 +11,5 @@ import QuickLookThumbnailing
 struct PDFThumbnail: Hashable {
     public var fileName: String
     public var thumbNail: QLThumbnailRepresentation
-    public var url: URL? {
-        return URL(filePath: fileName)
-    }
+    public var url: URL
 }
