@@ -43,9 +43,12 @@ struct HomeView: View {
                                 VStack {
                                     Image(uiImage: pdfThumbNail.thumbNail.uiImage)
                                         .border(Color(uiColor: .separator), width: 1)
-                                    Text(pdfThumbNail.url.lastPathComponent)
+                                    Text(pdfThumbNail.url.deletingPathExtension().lastPathComponent)
                                         .font(.footnote)
-                                        .foregroundStyle(.white)
+                                        .foregroundStyle(Color.primary)
+                                        .lineLimit(2)
+                                        .truncationMode(.middle)
+                                        .multilineTextAlignment(.center)
                                 }
                             }
                         }
