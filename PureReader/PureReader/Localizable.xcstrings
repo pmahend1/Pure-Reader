@@ -2,6 +2,7 @@
   "sourceLanguage" : "en",
   "strings" : {
     "%@" : {
+      "extractionState" : "stale",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -10,6 +11,19 @@
           }
         }
       }
+    },
+    "%lld of %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$@"
+          }
+        }
+      }
+    },
+    "Close search" : {
+
     },
     "Files in Documents" : {
       "localizations" : {
@@ -43,6 +57,12 @@
         }
       }
     },
+    "Next match" : {
+
+    },
+    "No results" : {
+
+    },
     "Open a PDF file" : {
       "comment" : "Open a PDF file",
       "extractionState" : "manual",
@@ -61,6 +81,9 @@
         }
       }
     },
+    "Page %@" : {
+
+    },
     "PDF Reader" : {
       "localizations" : {
         "en" : {
@@ -76,6 +99,12 @@
           }
         }
       }
+    },
+    "Previous match" : {
+
+    },
+    "Search" : {
+
     }
   },
   "version" : "1.0"

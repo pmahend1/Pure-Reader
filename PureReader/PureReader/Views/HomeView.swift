@@ -38,15 +38,14 @@ struct HomeView: View {
                     LazyVGrid(columns: columns, spacing: 10) {
                         ForEach(viewModel.thumbnails, id: \.fileName) { pdfThumbNail in
                             NavigationLink {
-                                PDFDisplayView(pdfFile: PDFFile(url: pdfThumbNail.url!))
+                                PDFDisplayView(pdfFile: PDFFile(url: pdfThumbNail.url))
                             } label: {
                                 VStack {
                                     Image(uiImage: pdfThumbNail.thumbNail.uiImage)
-                                    if let url = pdfThumbNail.url {
-                                        Text(url.lastPathComponent)
-                                            .font(.footnote)
-                                            .foregroundStyle(.white)
-                                    }
+                                        .border(Color(uiColor: .separator), width: 1)
+                                    Text(pdfThumbNail.url.lastPathComponent)
+                                        .font(.footnote)
+                                        .foregroundStyle(.white)
                                 }
                             }
                         }
@@ -111,7 +110,8 @@ struct HomeView: View {
                     guard exists == false else { return }
 
                     let pdfThumbNail = PDFThumbnail(fileName: pdfFile.fileName,
-                                                    thumbNail: thumbNail)
+                                                    thumbNail: thumbNail,
+                                                    url: pdfFile.url)
 
                     viewModel.thumbnails.removeAll { $0.fileName == pdfFile.fileName }
 
