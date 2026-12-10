@@ -9,11 +9,19 @@ import SwiftUI
 
 struct SplashCoordinatorView: View {
     @State private var isActive = false
+    @State private var incomingURL: URL?
+
     var body: some View {
-        if isActive {
-            HomeView()
-        } else {
-            SplashScreen(isActive: $isActive)
+        Group {
+            if isActive {
+                HomeView(incomingURL: $incomingURL)
+            } else {
+                SplashScreen(isActive: $isActive)
+            }
+        }
+        // Attached here rather than on HomeView, which doesn't exist yet when a PDF launches the app.
+        .onOpenURL { url in
+            incomingURL = url
         }
     }
 }

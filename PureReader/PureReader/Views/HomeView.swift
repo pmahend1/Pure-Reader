@@ -12,12 +12,13 @@ import SwiftUI
 
 struct HomeView: View {
     @StateObject private var viewModel = HomeViewModel()
+    @Binding var incomingURL: URL?
     let columns = [
         GridItem(.flexible(minimum: 100, maximum: 300)),
         GridItem(.flexible(minimum: 100, maximum: 300)),
     ]
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $viewModel.navigationPath) {
             HStack(alignment: .top) {
                 VStack(alignment: .center, spacing: 20) {
                     Button {
@@ -37,9 +38,7 @@ struct HomeView: View {
 
                     LazyVGrid(columns: columns, spacing: 10) {
                         ForEach(viewModel.thumbnails, id: \.fileName) { pdfThumbNail in
-                            NavigationLink {
-                                PDFDisplayView(pdfFile: PDFFile(url: pdfThumbNail.url))
-                            } label: {
+                            NavigationLink(value: PDFFile(url: pdfThumbNail.url)) {
                                 VStack {
                                     Image(uiImage: pdfThumbNail.thumbNail.uiImage)
                                         .border(Color(uiColor: .separator), width: 1)
@@ -61,30 +60,36 @@ struct HomeView: View {
 
             .navigationTitle("PDF Reader")
             .navigationBarTitleDisplayMode(.automatic)
-            .navigationDestination(isPresented: $viewModel.isPDFOpen) {
-                PDFDisplayView(pdfFile: viewModel.pdfFile)
+            .navigationDestination(for: PDFFile.self) { pdfFile in
+                // PDFDisplayView keeps its first file in a StateObject, so a different file needs a new view.
+                PDFDisplayView(pdfFile: pdfFile)
+                    .id(pdfFile)
             }
             .fileImporter(isPresented: $viewModel.isFileImportOpen,
                           allowedContentTypes: [.pdf],
                           allowsMultipleSelection: false) { result in
                 do {
-                    let fileURLs = try result.get()
-                    print(fileURLs)
-                    if let fileURL = fileURLs.first {
-                        let pdfFile = PDFFile(url: fileURL)
-                        viewModel.pdfFile = pdfFile
-                        viewModel.isPDFOpen = true
-                        viewModel.fileName = pdfFile.fileName == "" ? "file not available" : fileURL.lastPathComponent
+                    if let fileURL = try result.get().first {
+                        viewModel.open(fileURL)
                     }
-
                 } catch {
                     print("error reading file \(error.localizedDescription)")
                 }
             }
             .onAppear {
                 generateThumbnailRepresentations()
+                openIncomingURL()
+            }
+            .onChange(of: incomingURL) { _ in
+                openIncomingURL()
             }
         }
+    }
+
+    private func openIncomingURL() {
+        guard let incomingURL else { return }
+        viewModel.open(incomingURL)
+        self.incomingURL = nil
     }
 
     public func generateThumbnailRepresentations() {
@@ -126,5 +131,5 @@ struct HomeView: View {
 }
 
 #Preview {
-    HomeView()
+    HomeView(incomingURL: .constant(nil))
 }

@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct PDFFile {
+struct PDFFile: Hashable {
     var fileName: String {
         get {
             return url.lastPathComponent
