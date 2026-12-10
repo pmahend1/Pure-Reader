@@ -8,6 +8,9 @@
 import SwiftUI
 
 struct SplashScreen: View {
+    private static let logoAnimationDuration = 0.4
+    private static let homeRevealDelay = 0.5
+
     @State private var scale = 0.25
     @Binding var isActive: Bool
 
@@ -21,10 +24,10 @@ struct SplashScreen: View {
                     .scaleEffect(scale)
                     .ignoresSafeArea(.all)
                     .onAppear {
-                        withAnimation(.bouncy(duration: 0.75, extraBounce: 0.5)) {
+                        withAnimation(.bouncy(duration: Self.logoAnimationDuration, extraBounce: 0.5)) {
                             self.scale = 1.25
                         }
-                        withAnimation(.easeOut(duration: 0.75)) {
+                        withAnimation(.easeOut(duration: Self.logoAnimationDuration)) {
                             self.scale = 1
                         }
                     }
@@ -32,7 +35,7 @@ struct SplashScreen: View {
             .frame(width: proxy.size.width, height: proxy.size.height)
             .background(Color.appPrimaryColor)
             .onAppear {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
+                DispatchQueue.main.asyncAfter(deadline: .now() + Self.homeRevealDelay) {
                     withAnimation {
                         self.isActive = true
                     }
