@@ -5,13 +5,12 @@
 //  Created by Prateek Mahendrakar on 1/25/24.
 //
 
-import PDFKit
-import QuickLookThumbnailing
-import SwiftData
 import SwiftUI
 
 struct HomeView: View {
     @StateObject private var viewModel = HomeViewModel()
+    @AppStorage("homeLayout") private var layout = HomeLayout.grid
+    @Environment(\.displayScale) private var displayScale
     @Binding var incomingURL: URL?
     let columns = [
         GridItem(.flexible(minimum: 100, maximum: 300)),
@@ -19,7 +18,7 @@ struct HomeView: View {
     ]
     var body: some View {
         NavigationStack(path: $viewModel.navigationPath) {
-            HStack(alignment: .top) {
+            ScrollView {
                 VStack(alignment: .center, spacing: 20) {
                     Button {
                         viewModel.isFileImportOpen.toggle()
@@ -31,35 +30,26 @@ struct HomeView: View {
                     .foregroundStyle(.white)
                     .padding(.top, 50)
 
-                    if viewModel.thumbnails.isEmpty == false {
+                    if viewModel.files.isEmpty == false {
                         Text("Files in Documents")
                             .font(.title3)
                     }
 
-                    LazyVGrid(columns: columns, spacing: 10) {
-                        ForEach(viewModel.thumbnails, id: \.fileName) { pdfThumbNail in
-                            NavigationLink(value: PDFFile(url: pdfThumbNail.url)) {
-                                VStack {
-                                    Image(uiImage: pdfThumbNail.thumbNail.uiImage)
-                                        .border(Color(uiColor: .separator), width: 1)
-                                    Text(pdfThumbNail.url.deletingPathExtension().lastPathComponent)
-                                        .font(.footnote)
-                                        .foregroundStyle(Color.primary)
-                                        .lineLimit(2)
-                                        .truncationMode(.middle)
-                                        .multilineTextAlignment(.center)
-                                }
-                            }
-                        }
+                    switch layout {
+                    case .grid:
+                        fileGrid
+                    case .list:
+                        fileList
                     }
-                    .padding(.horizontal)
-
-                    Spacer()
                 }
             }
-
             .navigationTitle("PDF Reader")
             .navigationBarTitleDisplayMode(.automatic)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    layoutButton
+                }
+            }
             .navigationDestination(for: PDFFile.self) { pdfFile in
                 // PDFDisplayView keeps its first file in a StateObject, so a different file needs a new view.
                 PDFDisplayView(pdfFile: pdfFile)
@@ -77,7 +67,7 @@ struct HomeView: View {
                 }
             }
             .onAppear {
-                generateThumbnailRepresentations()
+                viewModel.loadFiles()
                 openIncomingURL()
             }
             .onChange(of: incomingURL) {
@@ -86,47 +76,50 @@ struct HomeView: View {
         }
     }
 
+    private var fileGrid: some View {
+        LazyVGrid(columns: columns, spacing: 10) {
+            ForEach(viewModel.files) { file in
+                NavigationLink(value: PDFFile(url: file.url)) {
+                    HomeFileGridCell(file: file)
+                }
+                .task(id: file.modificationDate) {
+                    await viewModel.loadThumbnailIfNeeded(for: file, scale: displayScale)
+                }
+            }
+        }
+        .padding(.horizontal)
+    }
+
+    private var fileList: some View {
+        LazyVStack(spacing: 0) {
+            ForEach(viewModel.files) { file in
+                NavigationLink(value: PDFFile(url: file.url)) {
+                    HomeFileRow(file: file)
+                }
+                .task(id: file.modificationDate) {
+                    await viewModel.loadThumbnailIfNeeded(for: file, scale: displayScale)
+                    await viewModel.loadPageCountIfNeeded(for: file)
+                }
+                Divider()
+                    .padding(.leading, HomeFileRow.thumbnailSize.width + HomeFileRow.spacing)
+            }
+        }
+        .padding(.horizontal)
+    }
+
+    private var layoutButton: some View {
+        Button {
+            layout = layout == .grid ? .list : .grid
+        } label: {
+            Image(systemName: layout == .grid ? "list.bullet" : "square.grid.2x2")
+        }
+        .accessibilityLabel(layout == .grid ? Text("Show as list") : Text("Show as grid"))
+    }
+
     private func openIncomingURL() {
         guard let incomingURL else { return }
         viewModel.open(incomingURL)
         self.incomingURL = nil
-    }
-
-    public func generateThumbnailRepresentations() {
-        let files = viewModel.getPdfs()
-
-        for pdfFile in files {
-            let size = CGSize(width: 60, height: 90)
-            let scale = UIScreen.main.scale
-
-            // Create the thumbnail request.
-            let request = QLThumbnailGenerator.Request(fileAt: pdfFile.url,
-                                                       size: size,
-                                                       scale: scale,
-                                                       representationTypes: .all)
-
-            // Retrieve the singleton instance of the thumbnail generator and generate the thumbnails.
-            let generator = QLThumbnailGenerator.shared
-            generator.generateRepresentations(for: request) { thumbnailOptional, type, error in
-                DispatchQueue.main.async {
-                    print("\(type)")
-                    guard error == nil, let thumbNail = thumbnailOptional else { return }
-                    let exists = viewModel.thumbnails.contains(where: { x in
-                        x.fileName == pdfFile.fileName && x.thumbNail.type == .thumbnail
-                    })
-
-                    guard exists == false else { return }
-
-                    let pdfThumbNail = PDFThumbnail(fileName: pdfFile.fileName,
-                                                    thumbNail: thumbNail,
-                                                    url: pdfFile.url)
-
-                    viewModel.thumbnails.removeAll { $0.fileName == pdfFile.fileName }
-
-                    viewModel.thumbnails.append(pdfThumbNail)
-                }
-            }
-        }
     }
 }
 
