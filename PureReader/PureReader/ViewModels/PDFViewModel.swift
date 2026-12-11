@@ -24,6 +24,7 @@ final class PDFViewModel: BaseViewModel {
 
     private let searchService = PDFSearchService()
     private var searchTask: Task<Void, Never>?
+    private var securityScopedURL: URL?
 
     var currentMatch: PDFSearchMatch? {
         currentMatchIndex.map { matches[$0] }
@@ -55,8 +56,16 @@ final class PDFViewModel: BaseViewModel {
         self.pdfFile = pdfFile
     }
 
+    deinit {
+        securityScopedURL?.stopAccessingSecurityScopedResource()
+    }
+
     func loadDocumentIfNeeded() {
         guard document == nil, let pdfFile else { return }
+        // Files from other apps and the file importer stay outside the sandbox; PDFKit reads pages lazily, so keep access open.
+        if pdfFile.url.startAccessingSecurityScopedResource() {
+            securityScopedURL = pdfFile.url
+        }
         document = PDFDocument(url: pdfFile.url)
     }
 
