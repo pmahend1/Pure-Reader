@@ -18,19 +18,22 @@ struct PDFControlView: UIViewRepresentable {
     var pdfDocument: PDFDocument?
     var highlightedSelections: [PDFSelection] = []
     var focusedSelection: PDFSelection?
+    @Binding var currentPageIndex: Int
 
     func makeCoordinator() -> PDFControlCoordinator {
         PDFControlCoordinator()
     }
 
-    func makeUIView(context _: Context) -> PDFView {
+    func makeUIView(context: Context) -> PDFView {
         let pdfView = PDFView()
         pdfView.autoScales = true
+        context.coordinator.observePageChanges(of: pdfView)
         return pdfView
     }
 
     func updateUIView(_ pdfView: PDFView, context: Context) {
         let coordinator = context.coordinator
+        coordinator.currentPageIndex = $currentPageIndex
 
         // Assigning a document resets PDFView to page 1, so only do it when it really changed.
         let documentChanged = coordinator.displayedDocument !== pdfDocument

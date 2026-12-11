@@ -13,6 +13,9 @@ final class PDFViewModel: BaseViewModel {
 
     @Published var pdfFile: PDFFile?
     @Published private(set) var document: PDFDocument?
+    @Published private(set) var isLocked = false
+    @Published private(set) var isPasswordRejected = false
+    @Published var currentPageIndex = 0
     @Published private(set) var isSearchVisible = false
     @Published var searchText = "" {
         didSet { scheduleSearch() }
@@ -22,8 +25,15 @@ final class PDFViewModel: BaseViewModel {
     @Published private(set) var currentMatchIndex: Int?
     @Published private(set) var isSearching = false
 
+    @Published private(set) var exportProgress: PDFExportProgress?
+    @Published private(set) var exportedFileURLs = [URL]()
+    @Published var isShareSheetPresented = false
+    @Published var isExportFailed = false
+
     private let searchService = PDFSearchService()
     private var searchTask: Task<Void, Never>?
+    private let exportService = PDFPageExportService()
+    private var exportTask: Task<Void, Never>?
     private var securityScopedURL: URL?
 
     var currentMatch: PDFSearchMatch? {
@@ -48,6 +58,14 @@ final class PDFViewModel: BaseViewModel {
         isSearching == false && matches.isEmpty && trimmedSearchText.isEmpty == false
     }
 
+    var canExport: Bool {
+        document != nil && isLocked == false && exportProgress == nil
+    }
+
+    var currentPageLabel: String {
+        document?.page(at: currentPageIndex)?.label ?? String(currentPageIndex + 1)
+    }
+
     private var trimmedSearchText: String {
         searchText.trimmingCharacters(in: .whitespacesAndNewlines)
     }
@@ -67,6 +85,14 @@ final class PDFViewModel: BaseViewModel {
             securityScopedURL = pdfFile.url
         }
         document = PDFDocument(url: pdfFile.url)
+        isLocked = document?.isLocked == true
+    }
+
+    // The password only lives in the PDFDocument while the PDF is open; it's never stored.
+    func unlock(with password: String) {
+        guard let document else { return }
+        isPasswordRejected = document.unlock(withPassword: password) == false
+        isLocked = document.isLocked
     }
 
     func toggleSearch() {
@@ -78,6 +104,19 @@ final class PDFViewModel: BaseViewModel {
 
     func cancelSearch() {
         searchTask?.cancel()
+    }
+
+    func exportCurrentPage() {
+        export(pageIndices: [currentPageIndex])
+    }
+
+    func exportAllPages() {
+        guard let document else { return }
+        export(pageIndices: Array(0..<document.pageCount))
+    }
+
+    func cancelExport() {
+        exportTask?.cancel()
     }
 
     func showNextMatch() {
@@ -124,5 +163,38 @@ final class PDFViewModel: BaseViewModel {
                 self.isSearching = false
             }
         }
+    }
+
+    private func export(pageIndices: [Int]) {
+        guard canExport, pageIndices.isEmpty == false, let document, let pdfFile else { return }
+
+        let baseName = pdfFile.url.deletingPathExtension().lastPathComponent
+        exportProgress = PDFExportProgress(exportedPageCount: 0, pageCount: pageIndices.count)
+        exportTask = Task { @MainActor [weak self] in
+            guard let self else { return }
+            var fileURLs = [URL]()
+            do {
+                for try await fileURL in self.exportService.jpegFiles(for: pageIndices, of: document, baseName: baseName) {
+                    fileURLs.append(fileURL)
+                    self.exportProgress?.exportedPageCount = fileURLs.count
+                }
+                if Task.isCancelled == false {
+                    self.finishExport(with: fileURLs)
+                }
+            } catch {
+                self.isExportFailed = Task.isCancelled == false
+            }
+            self.exportProgress = nil
+            self.exportTask = nil
+        }
+    }
+
+    private func finishExport(with fileURLs: [URL]) {
+        guard fileURLs.isEmpty == false else {
+            isExportFailed = true
+            return
+        }
+        exportedFileURLs = fileURLs
+        isShareSheetPresented = true
     }
 }

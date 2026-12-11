@@ -17,7 +17,7 @@ public final class PDFSearchService {
 
     func matches(for term: String, in document: PDFDocument) -> AsyncStream<[PDFSearchMatch]> {
         AsyncStream { continuation in
-            let cancellation = PDFSearchCancellation()
+            let cancellation = CancellationFlag()
             continuation.onTermination = { _ in cancellation.cancel() }
 
             queue.async {

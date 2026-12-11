@@ -22,6 +22,23 @@
         }
       }
     },
+    "%lld of %lld" : {
+      "comment" : "Export progress: pages exported so far, then the total.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld de %2$lld"
+          }
+        }
+      }
+    },
     "%lld pages" : {
       "comment" : "Page count in a Home list row, after the date and file size.",
       "localizations" : {
@@ -63,8 +80,85 @@
         }
       }
     },
+    "All Pages" : {
+      "comment" : "Export menu item that exports every page of the PDF as JPEG.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Todas las páginas"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "comment" : "Cancels a running page export.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancelar"
+          }
+        }
+      }
+    },
     "Close search" : {
 
+    },
+    "Couldn't export the pages" : {
+      "comment" : "Alert title when exporting pages as JPEG fails.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudieron exportar las páginas"
+          }
+        }
+      }
+    },
+    "Enter the password to open it." : {
+      "comment" : "Shown under the title when a PDF is password protected.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introduce la contraseña para abrirlo."
+          }
+        }
+      }
+    },
+    "Export" : {
+      "comment" : "Accessibility label of the export button in the PDF viewer.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportar"
+          }
+        }
+      }
+    },
+    "Export as JPEG" : {
+      "comment" : "Title of the export menu in the PDF viewer.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportar como JPEG"
+          }
+        }
+      }
+    },
+    "Exporting pages…" : {
+      "comment" : "Export progress title while pages are saved as JPEG.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportando páginas…"
+          }
+        }
+      }
     },
     "Files in Documents" : {
       "localizations" : {
@@ -78,6 +172,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Files in Documents"
+          }
+        }
+      }
+    },
+    "Incorrect password. Try again." : {
+      "comment" : "Shown when the password entered for a PDF is wrong.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contraseña incorrecta. Inténtalo de nuevo."
           }
         }
       }
@@ -124,6 +229,17 @@
     },
     "Page %@" : {
 
+    },
+    "Password" : {
+      "comment" : "Placeholder of the password field for a protected PDF.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contraseña"
+          }
+        }
+      }
     },
     "PDF Reader" : {
       "localizations" : {
@@ -177,6 +293,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar como lista"
+          }
+        }
+      }
+    },
+    "This PDF is password protected" : {
+      "comment" : "Title shown instead of the pages when a PDF needs a password.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este PDF está protegido con contraseña"
+          }
+        }
+      }
+    },
+    "Unlock" : {
+      "comment" : "Button that opens a password-protected PDF.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desbloquear"
           }
         }
       }

@@ -15,9 +15,13 @@ Frequently Asked Questions (FAQ)
   
 3. Does Pure Reader support password-protected PDFs?
 
-    - No. Not at the moment.
+    - Yes. Pure Reader asks for the password when you open the PDF. The password is only used to open the file and is never saved.
+
+4. Can I save pages as images?
+
+    - Yes. While reading a PDF, tap the share button and choose the current page or All Pages under Export as JPEG. You can then save the images to Photos or Files, or send them to another app.
   
-4. I'm having trouble viewing a PDF. What should I do?
+5. I'm having trouble viewing a PDF. What should I do?
 
     - Make sure PDF is not corrupted, if it is downloaded please ensure it is completely downloaded.
   

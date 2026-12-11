@@ -13,6 +13,8 @@ Key features:
 - Simple and easy to use.
 - Respects your privacy.
 - Core PDF viewing functionality.
+- Opens password-protected PDFs. The password is never saved.
+- Exports pages as JPEG images, one page or the whole document.
 
 If you have any feedback or suggestions, please don't hesitate to [contact](./Support.md#contact).
 
