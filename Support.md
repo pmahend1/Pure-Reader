@@ -19,7 +19,7 @@ Frequently Asked Questions (FAQ)
 
 4. Can I save pages as images?
 
-    - Yes. While reading a PDF, tap the share button and choose the current page or All Pages under Export as JPEG. You can then save the images to Photos or Files, or send them to another app.
+    - Yes. While reading a PDF, tap the share button and choose Export Page as JPG for the current page, or Export All Pages as JPG. You can then save the images to Photos or Files, or send them to another app.
   
 5. I'm having trouble viewing a PDF. What should I do?
 

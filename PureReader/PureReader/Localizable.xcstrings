@@ -80,17 +80,6 @@
         }
       }
     },
-    "All Pages" : {
-      "comment" : "Export menu item that exports every page of the PDF as JPEG.",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Todas las páginas"
-          }
-        }
-      }
-    },
     "Cancel" : {
       "comment" : "Cancels a running page export.",
       "localizations" : {
@@ -138,13 +127,24 @@
         }
       }
     },
-    "Export as JPEG" : {
-      "comment" : "Title of the export menu in the PDF viewer.",
+    "Export All Pages as JPG" : {
+      "comment" : "Export menu item: saves every page of the PDF as JPG images.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Exportar como JPEG"
+            "value" : "Exportar todas las páginas como JPG"
+          }
+        }
+      }
+    },
+    "Export Page %@ as JPG" : {
+      "comment" : "Export menu item: saves the page on screen as a JPG image. The argument is the page label.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportar página %@ como JPG"
           }
         }
       }

@@ -74,10 +74,8 @@ struct PDFDisplayView: View {
 
     private var exportMenu: some View {
         Menu {
-            Section("Export as JPEG") {
-                Button("Page \(viewModel.currentPageLabel)") { viewModel.exportCurrentPage() }
-                Button("All Pages") { viewModel.exportAllPages() }
-            }
+            Button("Export Page \(viewModel.currentPageLabel) as JPG") { viewModel.exportCurrentPage() }
+            Button("Export All Pages as JPG") { viewModel.exportAllPages() }
         } label: {
             Image(systemName: "square.and.arrow.up")
         }
