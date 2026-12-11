@@ -80,7 +80,7 @@ struct HomeView: View {
                 generateThumbnailRepresentations()
                 openIncomingURL()
             }
-            .onChange(of: incomingURL) { _ in
+            .onChange(of: incomingURL) {
                 openIncomingURL()
             }
         }
