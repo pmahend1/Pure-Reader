@@ -26,7 +26,7 @@ struct PDFSearchResultsView: View {
                         .foregroundStyle(.secondary)
                 }
             }
-            .onChange(of: viewModel.currentMatchIndex) { _ in
+            .onChange(of: viewModel.currentMatchIndex) {
                 guard let id = viewModel.currentMatch?.id else { return }
                 withAnimation { proxy.scrollTo(id, anchor: .center) }
             }
