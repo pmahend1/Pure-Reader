@@ -50,8 +50,9 @@ final class PDFViewModel: BaseViewModel {
 
     var counterText: String {
         guard let currentMatchIndex else { return "" }
-        let total = matches.count >= PDFSearchService.maximumMatches ? "\(matches.count)+" : "\(matches.count)"
-        return String(localized: "\(currentMatchIndex + 1) of \(total)")
+        let matchCount = matches.count.formatted()
+        let total = matches.count >= searchService.maximumMatches ? "\(matchCount)+" : matchCount
+        return String(localized: "\((currentMatchIndex + 1).formatted()) of \(total)")
     }
 
     var showsNoResults: Bool {
