@@ -7,6 +7,17 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		6E9A30012D00000000000002 /* PDFSummaryAvailability.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30012D00000000000001 /* PDFSummaryAvailability.swift */; };
+		6E9A30012D00000000000004 /* PDFTextChunk.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30012D00000000000003 /* PDFTextChunk.swift */; };
+		6E9A30012D00000000000006 /* PDFSummaryProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30012D00000000000005 /* PDFSummaryProgress.swift */; };
+		6E9A30012D00000000000008 /* PDFSummaryUpdate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30012D00000000000007 /* PDFSummaryUpdate.swift */; };
+		6E9A30012D0000000000000A /* PDFSummaryError.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30012D00000000000009 /* PDFSummaryError.swift */; };
+		6E9A30012D0000000000000C /* PDFSummaryState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30012D0000000000000B /* PDFSummaryState.swift */; };
+		6E9A30012D0000000000000E /* PDFTextChunker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30012D0000000000000D /* PDFTextChunker.swift */; };
+		6E9A30012D00000000000010 /* PDFSummaryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30012D0000000000000F /* PDFSummaryService.swift */; };
+		6E9A30012D00000000000012 /* PDFSummaryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30012D00000000000011 /* PDFSummaryViewModel.swift */; };
+		6E9A30012D00000000000014 /* PDFSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30012D00000000000013 /* PDFSummaryView.swift */; };
+		6E9A30012D00000000000016 /* PDFTextChunkerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30012D00000000000015 /* PDFTextChunkerTests.swift */; };
 		6E8B20012D00000000000012 /* PDFViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E8B20012D00000000000011 /* PDFViewModelTests.swift */; };
 		6E8B20012D00000000000010 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 6E8B20012D0000000000000F /* InfoPlist.xcstrings */; };
 		6E8B20012D0000000000000E /* PDFSearchServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E8B20012D0000000000000D /* PDFSearchServiceTests.swift */; };
@@ -65,6 +76,17 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		6E9A30012D00000000000001 /* PDFSummaryAvailability.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFSummaryAvailability.swift; sourceTree = "<group>"; };
+		6E9A30012D00000000000003 /* PDFTextChunk.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFTextChunk.swift; sourceTree = "<group>"; };
+		6E9A30012D00000000000005 /* PDFSummaryProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFSummaryProgress.swift; sourceTree = "<group>"; };
+		6E9A30012D00000000000007 /* PDFSummaryUpdate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFSummaryUpdate.swift; sourceTree = "<group>"; };
+		6E9A30012D00000000000009 /* PDFSummaryError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFSummaryError.swift; sourceTree = "<group>"; };
+		6E9A30012D0000000000000B /* PDFSummaryState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFSummaryState.swift; sourceTree = "<group>"; };
+		6E9A30012D0000000000000D /* PDFTextChunker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFTextChunker.swift; sourceTree = "<group>"; };
+		6E9A30012D0000000000000F /* PDFSummaryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFSummaryService.swift; sourceTree = "<group>"; };
+		6E9A30012D00000000000011 /* PDFSummaryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFSummaryViewModel.swift; sourceTree = "<group>"; };
+		6E9A30012D00000000000013 /* PDFSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFSummaryView.swift; sourceTree = "<group>"; };
+		6E9A30012D00000000000015 /* PDFTextChunkerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFTextChunkerTests.swift; sourceTree = "<group>"; };
 		6E8B20012D00000000000011 /* PDFViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFViewModelTests.swift; sourceTree = "<group>"; };
 		6E8B20012D0000000000000F /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		6E8B20012D0000000000000D /* PDFSearchServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFSearchServiceTests.swift; sourceTree = "<group>"; };
@@ -140,6 +162,8 @@
 				6E315A28306B50900075EE57 /* PDFSearchService.swift */,
 				6E315A26306B504D0075EE57 /* CancellationFlag.swift */,
 				6E8B20012D00000000000001 /* PDFPageExportService.swift */,
+				6E9A30012D0000000000000D /* PDFTextChunker.swift */,
+				6E9A30012D0000000000000F /* PDFSummaryService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -199,6 +223,7 @@
 				6E8B20012D0000000000000B /* PDFPageExportServiceTests.swift */,
 				6E8B20012D0000000000000D /* PDFSearchServiceTests.swift */,
 				6E8B20012D00000000000011 /* PDFViewModelTests.swift */,
+				6E9A30012D00000000000015 /* PDFTextChunkerTests.swift */,
 			);
 			path = PureReaderTests;
 			sourceTree = "<group>";
@@ -231,6 +256,7 @@
 				6E9E43642B63634300AB6234 /* HomeViewModel.swift */,
 				6E9E43662B63639A00AB6234 /* PDFViewModel.swift */,
 				6E9E43682B6363D400AB6234 /* BaseViewModel.swift */,
+				6E9A30012D00000000000011 /* PDFSummaryViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
@@ -243,6 +269,12 @@
 				6E7A10012D00000000000001 /* HomeLayout.swift */,
 				6E67A8592C279CF800796EBE /* HomeFile.swift */,
 				6E8B20012D00000000000003 /* PDFExportProgress.swift */,
+				6E9A30012D00000000000001 /* PDFSummaryAvailability.swift */,
+				6E9A30012D00000000000003 /* PDFTextChunk.swift */,
+				6E9A30012D00000000000005 /* PDFSummaryProgress.swift */,
+				6E9A30012D00000000000007 /* PDFSummaryUpdate.swift */,
+				6E9A30012D00000000000009 /* PDFSummaryError.swift */,
+				6E9A30012D0000000000000B /* PDFSummaryState.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -258,6 +290,7 @@
 				6E8B20012D00000000000005 /* PDFPasswordView.swift */,
 				6E8B20012D00000000000007 /* PDFExportProgressView.swift */,
 				6E8B20012D00000000000009 /* ShareSheet.swift */,
+				6E9A30012D00000000000013 /* PDFSummaryView.swift */,
 			);
 			path = Controls;
 			sourceTree = "<group>";
@@ -426,6 +459,16 @@
 				6E9E43712B636ED800AB6234 /* PDFControlView.swift in Sources */,
 				6E9E43652B63634300AB6234 /* HomeViewModel.swift in Sources */,
 				6E9E43692B6363D400AB6234 /* BaseViewModel.swift in Sources */,
+				6E9A30012D00000000000002 /* PDFSummaryAvailability.swift in Sources */,
+				6E9A30012D00000000000004 /* PDFTextChunk.swift in Sources */,
+				6E9A30012D00000000000006 /* PDFSummaryProgress.swift in Sources */,
+				6E9A30012D00000000000008 /* PDFSummaryUpdate.swift in Sources */,
+				6E9A30012D0000000000000A /* PDFSummaryError.swift in Sources */,
+				6E9A30012D0000000000000C /* PDFSummaryState.swift in Sources */,
+				6E9A30012D0000000000000E /* PDFTextChunker.swift in Sources */,
+				6E9A30012D00000000000010 /* PDFSummaryService.swift in Sources */,
+				6E9A30012D00000000000012 /* PDFSummaryViewModel.swift in Sources */,
+				6E9A30012D00000000000014 /* PDFSummaryView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -437,6 +480,7 @@
 				6E8B20012D0000000000000E /* PDFSearchServiceTests.swift in Sources */,
 				6E8B20012D00000000000012 /* PDFViewModelTests.swift in Sources */,
 				6E9E43482B62D9A300AB6234 /* PureReaderTests.swift in Sources */,
+				6E9A30012D00000000000016 /* PDFTextChunkerTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

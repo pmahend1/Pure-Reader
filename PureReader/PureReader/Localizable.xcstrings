@@ -87,6 +87,56 @@
         }
       }
     },
+    "Apple Intelligence can't summarize text in this PDF's language." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence no puede resumir texto en el idioma de este PDF."
+          }
+        }
+      }
+    },
+    "Apple Intelligence Is Off" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence está desactivado"
+          }
+        }
+      }
+    },
+    "Apple Intelligence is still downloading. Try again in a few minutes." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence aún se está descargando. Inténtalo de nuevo en unos minutos."
+          }
+        }
+      }
+    },
+    "Apple Intelligence Isn't Ready" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence no está listo"
+          }
+        }
+      }
+    },
+    "Apple Intelligence wouldn't summarize some of this content." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Intelligence no ha querido resumir parte de este contenido."
+          }
+        }
+      }
+    },
     "Can't open this PDF" : {
       "comment" : "Alert title when a file can't be read as a PDF.",
       "localizations" : {
@@ -120,6 +170,36 @@
         }
       }
     },
+    "Combining the summaries…" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Combinando los resúmenes…"
+          }
+        }
+      }
+    },
+    "Copied" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiado"
+          }
+        }
+      }
+    },
+    "Copy" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar"
+          }
+        }
+      }
+    },
     "Couldn't export the pages" : {
       "comment" : "Alert title when exporting pages as JPEG fails.",
       "localizations" : {
@@ -127,6 +207,43 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se pudieron exportar las páginas"
+          }
+        }
+      }
+    },
+    "Couldn't Summarize This PDF" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha podido resumir este PDF"
+          }
+        }
+      }
+    },
+    "Covers the first %lld of %lld pages." : {
+      "comment" : "Summary note for long PDFs: how many pages were summarized, then the PDF's page count.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Covers the first %1$lld of %2$lld pages."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abarca las primeras %1$lld de %2$lld páginas."
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
           }
         }
       }
@@ -202,6 +319,16 @@
         }
       }
     },
+    "Generated on device by Apple Intelligence. Check important details." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Generado en el dispositivo por Apple Intelligence. Comprueba los datos importantes."
+          }
+        }
+      }
+    },
     "Incorrect password. Try again." : {
       "comment" : "Shown when the password entered for a PDF is wrong.",
       "localizations" : {
@@ -229,6 +356,16 @@
         }
       }
     },
+    "Language Not Supported" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Idioma no compatible"
+          }
+        }
+      }
+    },
     "Next match" : {
       "comment" : "Accessibility label of the search button that goes to the next match.",
       "localizations" : {
@@ -247,6 +384,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sin resultados"
+          }
+        }
+      }
+    },
+    "No Text to Summarize" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hay texto que resumir"
           }
         }
       }
@@ -329,6 +476,16 @@
         }
       }
     },
+    "Reading the PDF…" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leyendo el PDF…"
+          }
+        }
+      }
+    },
     "Search" : {
       "comment" : "Search field placeholder and the accessibility label of the search button.",
       "localizations" : {
@@ -374,6 +531,73 @@
         }
       }
     },
+    "Something went wrong. Try again." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se ha producido un error. Inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "Summaries Aren't Available" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los resúmenes no están disponibles"
+          }
+        }
+      }
+    },
+    "Summarize" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resumir"
+          }
+        }
+      }
+    },
+    "Summarizing page %lld…" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resumiendo la página %lld…"
+          }
+        }
+      }
+    },
+    "Summarizing pages %lld–%lld…" : {
+      "comment" : "Summary progress: the first and last page of the part being summarized.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Summarizing pages %1$lld–%2$lld…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resumiendo las páginas %1$lld–%2$lld…"
+          }
+        }
+      }
+    },
+    "Summary" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resumen"
+          }
+        }
+      }
+    },
     "The file may be damaged, or it isn't a PDF." : {
       "comment" : "Alert message when a file can't be read as a PDF.",
       "localizations" : {
@@ -385,6 +609,26 @@
         }
       }
     },
+    "This device can't run Apple Intelligence." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este dispositivo no es compatible con Apple Intelligence."
+          }
+        }
+      }
+    },
+    "This PDF has no selectable text. Scanned pages can't be summarized yet." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este PDF no tiene texto seleccionable. Las páginas escaneadas aún no se pueden resumir."
+          }
+        }
+      }
+    },
     "This PDF is password protected" : {
       "comment" : "Title shown instead of the pages when a PDF needs a password.",
       "localizations" : {
@@ -392,6 +636,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este PDF está protegido con contraseña"
+          }
+        }
+      }
+    },
+    "Try Again" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reintentar"
+          }
+        }
+      }
+    },
+    "Turn on Apple Intelligence in Settings to summarize PDFs." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activa Apple Intelligence en Ajustes para resumir archivos PDF."
           }
         }
       }
