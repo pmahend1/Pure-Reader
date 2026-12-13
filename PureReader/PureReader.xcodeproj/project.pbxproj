@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		6E8B20012D00000000000010 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 6E8B20012D0000000000000F /* InfoPlist.xcstrings */; };
 		6E8B20012D0000000000000E /* PDFSearchServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E8B20012D0000000000000D /* PDFSearchServiceTests.swift */; };
 		6E8B20012D0000000000000C /* PDFPageExportServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E8B20012D0000000000000B /* PDFPageExportServiceTests.swift */; };
 		6E8B20012D0000000000000A /* ShareSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E8B20012D00000000000009 /* ShareSheet.swift */; };
@@ -63,6 +64,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		6E8B20012D0000000000000F /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		6E8B20012D0000000000000D /* PDFSearchServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFSearchServiceTests.swift; sourceTree = "<group>"; };
 		6E8B20012D0000000000000B /* PDFPageExportServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFPageExportServiceTests.swift; sourceTree = "<group>"; };
 		6E8B20012D00000000000009 /* ShareSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareSheet.swift; sourceTree = "<group>"; };
@@ -172,6 +174,7 @@
 				6E9E433A2B62D9A200AB6234 /* Assets.xcassets */,
 				6E9E433C2B62D9A200AB6234 /* Preview Content */,
 				6E67A85B2C27A81100796EBE /* Localizable.xcstrings */,
+				6E8B20012D0000000000000F /* InfoPlist.xcstrings */,
 				6E535E882C50B65D0059A93B /* SplashCoordinatorView.swift */,
 				6E535E8A2C50B6900059A93B /* SplashScreen.swift */,
 				6E535E8C2C50BCE30059A93B /* Color+Extension.swift */,
@@ -367,6 +370,7 @@
 				6E9E433E2B62D9A200AB6234 /* Preview Assets.xcassets in Resources */,
 				6E9E433B2B62D9A200AB6234 /* Assets.xcassets in Resources */,
 				6E67A85C2C27A81100796EBE /* Localizable.xcstrings in Resources */,
+				6E8B20012D00000000000010 /* InfoPlist.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

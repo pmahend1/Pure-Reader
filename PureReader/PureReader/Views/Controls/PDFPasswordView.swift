@@ -13,7 +13,7 @@ struct PDFPasswordView: View {
     @FocusState private var isFieldFocused: Bool
     @Environment(\.verticalSizeClass) private var verticalSizeClass
 
-    // A landscape iPhone leaves about 130 points above the keyboard.
+    // A landscape iPhone leaves about 100 points between the navigation bar and the keyboard.
     private var isHeightCompact: Bool {
         verticalSizeClass == .compact
     }
@@ -30,7 +30,7 @@ struct PDFPasswordView: View {
     }
 
     private var form: some View {
-        VStack(spacing: isHeightCompact ? 12 : 16) {
+        VStack(spacing: isHeightCompact ? 8 : 16) {
             if isHeightCompact == false {
                 Image(systemName: "lock.fill")
                     .font(.system(size: 44))
@@ -41,9 +41,11 @@ struct PDFPasswordView: View {
             VStack(spacing: 4) {
                 Text("This PDF is password protected")
                     .font(.headline)
-                Text("Enter the password to open it.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                if isHeightCompact == false {
+                    Text("Enter the password to open it.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
             }
             .multilineTextAlignment(.center)
 
@@ -67,7 +69,7 @@ struct PDFPasswordView: View {
             }
         }
         .padding(.horizontal, 32)
-        .padding(.vertical, isHeightCompact ? 12 : 32)
+        .padding(.vertical, isHeightCompact ? 8 : 32)
         .frame(maxWidth: 400)
     }
 

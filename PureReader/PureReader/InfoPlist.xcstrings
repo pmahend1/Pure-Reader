@@ -1,0 +1,24 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSPhotoLibraryAddUsageDescription" : {
+      "comment" : "Permission prompt shown the first time someone saves exported pages to Photos. Pure Reader can only add images, never read the library.",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Pure Reader saves the pages you export to your photo library."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pure Reader guarda en tu fototeca las páginas que exportas."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
