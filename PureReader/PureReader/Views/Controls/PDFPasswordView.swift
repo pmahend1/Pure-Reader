@@ -11,13 +11,32 @@ struct PDFPasswordView: View {
     @ObservedObject var viewModel: PDFViewModel
     @State private var password = ""
     @FocusState private var isFieldFocused: Bool
+    @Environment(\.verticalSizeClass) private var verticalSizeClass
+
+    // A landscape iPhone leaves about 130 points above the keyboard.
+    private var isHeightCompact: Bool {
+        verticalSizeClass == .compact
+    }
 
     var body: some View {
-        VStack(spacing: 16) {
-            Image(systemName: "lock.fill")
-                .font(.system(size: 44))
-                .foregroundStyle(.secondary)
-                .accessibilityHidden(true)
+        GeometryReader { proxy in
+            ScrollView {
+                form
+                    .frame(maxWidth: .infinity, minHeight: proxy.size.height)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+        }
+        .onAppear { isFieldFocused = true }
+    }
+
+    private var form: some View {
+        VStack(spacing: isHeightCompact ? 12 : 16) {
+            if isHeightCompact == false {
+                Image(systemName: "lock.fill")
+                    .font(.system(size: 44))
+                    .foregroundStyle(.secondary)
+                    .accessibilityHidden(true)
+            }
 
             VStack(spacing: 4) {
                 Text("This PDF is password protected")
@@ -28,14 +47,14 @@ struct PDFPasswordView: View {
             }
             .multilineTextAlignment(.center)
 
-            // No textContentType, so iOS doesn't offer to save the PDF's password to the keychain.
-            SecureField("Password", text: $password)
-                .focused($isFieldFocused)
-                .submitLabel(.go)
-                .onSubmit(unlock)
-                .padding(10)
-                .background(Color(uiColor: .secondarySystemBackground),
-                            in: RoundedRectangle(cornerRadius: 10))
+            if isHeightCompact {
+                HStack(spacing: 12) {
+                    passwordField
+                    unlockButton
+                }
+            } else {
+                passwordField
+            }
 
             if viewModel.isPasswordRejected {
                 Text("Incorrect password. Try again.")
@@ -43,13 +62,30 @@ struct PDFPasswordView: View {
                     .foregroundStyle(.red)
             }
 
-            Button("Unlock", action: unlock)
-                .buttonStyle(.borderedProminent)
-                .disabled(password.isEmpty)
+            if isHeightCompact == false {
+                unlockButton
+            }
         }
-        .padding(32)
+        .padding(.horizontal, 32)
+        .padding(.vertical, isHeightCompact ? 12 : 32)
         .frame(maxWidth: 400)
-        .onAppear { isFieldFocused = true }
+    }
+
+    // No textContentType, so iOS doesn't offer to save the PDF's password to the keychain.
+    private var passwordField: some View {
+        SecureField("Password", text: $password)
+            .focused($isFieldFocused)
+            .submitLabel(.go)
+            .onSubmit(unlock)
+            .padding(10)
+            .background(Color(uiColor: .secondarySystemBackground),
+                        in: RoundedRectangle(cornerRadius: 10))
+    }
+
+    private var unlockButton: some View {
+        Button("Unlock", action: unlock)
+            .buttonStyle(.borderedProminent)
+            .disabled(password.isEmpty)
     }
 
     private func unlock() {

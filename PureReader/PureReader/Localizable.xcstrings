@@ -99,7 +99,15 @@
       }
     },
     "Close search" : {
-
+      "comment" : "Accessibility label of the button that closes search in the PDF viewer.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerrar búsqueda"
+          }
+        }
+      }
     },
     "Couldn't export the pages" : {
       "comment" : "Alert title when exporting pages as JPEG fails.",
@@ -178,7 +186,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Files in Documents"
+            "value" : "Archivos en Documentos"
           }
         }
       }
@@ -205,16 +213,32 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "URL invalida"
+            "value" : "URL no válida"
           }
         }
       }
     },
     "Next match" : {
-
+      "comment" : "Accessibility label of the search button that goes to the next match.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siguiente coincidencia"
+          }
+        }
+      }
     },
     "No results" : {
-
+      "comment" : "Shown in the search results list when nothing matches.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin resultados"
+          }
+        }
+      }
     },
     "Open a PDF file" : {
       "comment" : "Open a PDF file",
@@ -235,7 +259,15 @@
       }
     },
     "Page %@" : {
-
+      "comment" : "Page label in a search result row. The argument is the page label.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Página %@"
+          }
+        }
+      }
     },
     "Password" : {
       "comment" : "Placeholder of the password field for a protected PDF.",
@@ -265,10 +297,26 @@
       }
     },
     "Previous match" : {
-
+      "comment" : "Accessibility label of the search button that goes to the previous match.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Coincidencia anterior"
+          }
+        }
+      }
     },
     "Search" : {
-
+      "comment" : "Search field placeholder and the accessibility label of the search button.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar"
+          }
+        }
+      }
     },
     "Show as grid" : {
       "comment" : "Accessibility label of the Home layout button.",
