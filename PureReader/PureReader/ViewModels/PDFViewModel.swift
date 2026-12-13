@@ -13,6 +13,10 @@ final class PDFViewModel: BaseViewModel {
 
     @Published var pdfFile: PDFFile?
     @Published private(set) var document: PDFDocument?
+    @Published private(set) var isLocked = false
+    @Published private(set) var isPasswordRejected = false
+    @Published var isOpenFailed = false
+    @Published var currentPageIndex = 0
     @Published private(set) var isSearchVisible = false
     @Published var searchText = "" {
         didSet { scheduleSearch() }
@@ -22,9 +26,17 @@ final class PDFViewModel: BaseViewModel {
     @Published private(set) var currentMatchIndex: Int?
     @Published private(set) var isSearching = false
 
+    @Published private(set) var exportProgress: PDFExportProgress?
+    @Published private(set) var exportedFileURLs = [URL]()
+    @Published var isShareSheetPresented = false
+    @Published var isExportFailed = false
+
     private let searchService = PDFSearchService()
     private var searchTask: Task<Void, Never>?
+    private let exportService = PDFPageExportService()
+    private var exportTask: Task<Void, Never>?
     private var securityScopedURL: URL?
+    private var hasTriedLoading = false
 
     var currentMatch: PDFSearchMatch? {
         currentMatchIndex.map { matches[$0] }
@@ -40,12 +52,26 @@ final class PDFViewModel: BaseViewModel {
 
     var counterText: String {
         guard let currentMatchIndex else { return "" }
-        let total = matches.count >= PDFSearchService.maximumMatches ? "\(matches.count)+" : "\(matches.count)"
-        return String(localized: "\(currentMatchIndex + 1) of \(total)")
+        let matchCount = matches.count.formatted()
+        let total = matches.count >= searchService.maximumMatches ? "\(matchCount)+" : matchCount
+        return String(localized: "\((currentMatchIndex + 1).formatted()) of \(total)")
     }
 
     var showsNoResults: Bool {
         isSearching == false && matches.isEmpty && trimmedSearchText.isEmpty == false
+    }
+
+    // Search and Export have nothing to work on until the PDF is open and unlocked.
+    var showsDocumentActions: Bool {
+        document != nil && isLocked == false
+    }
+
+    var canExport: Bool {
+        showsDocumentActions && exportProgress == nil
+    }
+
+    var currentPageLabel: String {
+        document?.page(at: currentPageIndex)?.label ?? String(currentPageIndex + 1)
     }
 
     private var trimmedSearchText: String {
@@ -61,12 +87,26 @@ final class PDFViewModel: BaseViewModel {
     }
 
     func loadDocumentIfNeeded() {
-        guard document == nil, let pdfFile else { return }
+        guard hasTriedLoading == false, let pdfFile else { return }
+        hasTriedLoading = true
         // Files from other apps and the file importer stay outside the sandbox; PDFKit reads pages lazily, so keep access open.
         if pdfFile.url.startAccessingSecurityScopedResource() {
             securityScopedURL = pdfFile.url
         }
-        document = PDFDocument(url: pdfFile.url)
+        // A damaged file either fails to load or loads with no pages.
+        guard let loadedDocument = PDFDocument(url: pdfFile.url), loadedDocument.pageCount > 0 else {
+            isOpenFailed = true
+            return
+        }
+        document = loadedDocument
+        isLocked = loadedDocument.isLocked
+    }
+
+    // The password only lives in the PDFDocument while the PDF is open; it's never stored.
+    func unlock(with password: String) {
+        guard let document else { return }
+        isPasswordRejected = document.unlock(withPassword: password) == false
+        isLocked = document.isLocked
     }
 
     func toggleSearch() {
@@ -78,6 +118,19 @@ final class PDFViewModel: BaseViewModel {
 
     func cancelSearch() {
         searchTask?.cancel()
+    }
+
+    func exportCurrentPage() {
+        export(pageIndices: [currentPageIndex])
+    }
+
+    func exportAllPages() {
+        guard let document else { return }
+        export(pageIndices: Array(0..<document.pageCount))
+    }
+
+    func cancelExport() {
+        exportTask?.cancel()
     }
 
     func showNextMatch() {
@@ -124,5 +177,38 @@ final class PDFViewModel: BaseViewModel {
                 self.isSearching = false
             }
         }
+    }
+
+    private func export(pageIndices: [Int]) {
+        guard canExport, pageIndices.isEmpty == false, let document, let pdfFile else { return }
+
+        let baseName = pdfFile.url.deletingPathExtension().lastPathComponent
+        exportProgress = PDFExportProgress(exportedPageCount: 0, pageCount: pageIndices.count)
+        exportTask = Task { @MainActor [weak self] in
+            guard let self else { return }
+            var fileURLs = [URL]()
+            do {
+                for try await fileURL in self.exportService.jpegFiles(for: pageIndices, of: document, baseName: baseName) {
+                    fileURLs.append(fileURL)
+                    self.exportProgress?.exportedPageCount = fileURLs.count
+                }
+                if Task.isCancelled == false {
+                    self.finishExport(with: fileURLs)
+                }
+            } catch {
+                self.isExportFailed = Task.isCancelled == false
+            }
+            self.exportProgress = nil
+            self.exportTask = nil
+        }
+    }
+
+    private func finishExport(with fileURLs: [URL]) {
+        guard fileURLs.isEmpty == false else {
+            isExportFailed = true
+            return
+        }
+        exportedFileURLs = fileURLs
+        isShareSheetPresented = true
     }
 }

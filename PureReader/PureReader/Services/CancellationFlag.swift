@@ -1,5 +1,5 @@
 //
-//  PDFSearchCancellation.swift
+//  CancellationFlag.swift
 //  PureReader
 //
 //  Created by Prateek Mahendrakar on 9/28/26.
@@ -7,7 +7,7 @@
 
 import Foundation
 
-final class PDFSearchCancellation {
+final class CancellationFlag {
     private let lock = NSLock()
     private var cancelled = false
 

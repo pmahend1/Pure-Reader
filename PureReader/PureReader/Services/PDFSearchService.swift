@@ -8,25 +8,35 @@
 import PDFKit
 
 public final class PDFSearchService {
-    static let maximumMatches = 500
-    private static let batchSize = 20
+    // A safety limit, not a display limit: a single letter in a long, text-heavy PDF can match millions of times.
+    static let defaultMaximumMatches = 50_000
+    private static let firstBatchSize = 20
+    // Each batch redraws the results list and every highlight, so later batches go out on a timer instead of a count.
+    private static let batchIntervalNanoseconds: UInt64 = 250_000_000
     private static let snippetRadius = 40
 
+    let maximumMatches: Int
     private let queue = DispatchQueue(label: "com.PrateekMahendrakar.PureReader.search",
                                       qos: .userInitiated)
 
+    init(maximumMatches: Int = defaultMaximumMatches) {
+        self.maximumMatches = maximumMatches
+    }
+
     func matches(for term: String, in document: PDFDocument) -> AsyncStream<[PDFSearchMatch]> {
         AsyncStream { continuation in
-            let cancellation = PDFSearchCancellation()
+            let cancellation = CancellationFlag()
             continuation.onTermination = { _ in cancellation.cancel() }
 
-            queue.async {
+            queue.async { [maximumMatches] in
                 var pageTextCache = [Int: NSString]()
                 var batch = [PDFSearchMatch]()
                 var previous: PDFSelection?
                 var total = 0
+                var hasYielded = false
+                var lastYieldTime = DispatchTime.now().uptimeNanoseconds
 
-                while cancellation.isCancelled == false, total < Self.maximumMatches {
+                while cancellation.isCancelled == false, total < maximumMatches {
                     guard let selection = document.findString(term,
                                                               fromSelection: previous,
                                                               withOptions: .caseInsensitive) else { break }
@@ -42,9 +52,14 @@ public final class PDFSearchService {
                     batch.append(match)
                     total += 1
 
-                    if batch.count == Self.batchSize {
+                    let now = DispatchTime.now().uptimeNanoseconds
+                    let isFirstBatchFull = hasYielded == false && batch.count == Self.firstBatchSize
+                    let isBatchDue = now - lastYieldTime >= Self.batchIntervalNanoseconds
+                    if isFirstBatchFull || isBatchDue {
                         continuation.yield(batch)
                         batch.removeAll(keepingCapacity: true)
+                        hasYielded = true
+                        lastYieldTime = now
                     }
                 }
 
