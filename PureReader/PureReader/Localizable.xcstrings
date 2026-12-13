@@ -87,6 +87,17 @@
         }
       }
     },
+    "Can't open this PDF" : {
+      "comment" : "Alert title when a file can't be read as a PDF.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se puede abrir este PDF"
+          }
+        }
+      }
+    },
     "Cancel" : {
       "comment" : "Cancels a running page export.",
       "localizations" : {
@@ -240,6 +251,17 @@
         }
       }
     },
+    "OK" : {
+      "comment" : "Closes the alert shown when a PDF can't be opened, and goes back to Home.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aceptar"
+          }
+        }
+      }
+    },
     "Open a PDF file" : {
       "comment" : "Open a PDF file",
       "extractionState" : "manual",
@@ -348,6 +370,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostrar como lista"
+          }
+        }
+      }
+    },
+    "The file may be damaged, or it isn't a PDF." : {
+      "comment" : "Alert message when a file can't be read as a PDF.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puede que el archivo esté dañado o que no sea un PDF."
           }
         }
       }

@@ -11,6 +11,7 @@ struct PDFDisplayView: View {
     private static let resultsPanelMaxHeight: CGFloat = 280
 
     @StateObject private var viewModel: PDFViewModel
+    @Environment(\.dismiss) private var dismiss
 
     init(pdfFile: PDFFile?) {
         _viewModel = StateObject(wrappedValue: .init(pdfFile: pdfFile))
@@ -40,15 +41,16 @@ struct PDFDisplayView: View {
             .navigationTitle(pdfFile.fileName)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    exportMenu
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button { viewModel.toggleSearch() } label: {
-                        Image(systemName: viewModel.isSearchVisible ? "xmark.circle" : "magnifyingglass")
+                if viewModel.showsDocumentActions {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        exportMenu
                     }
-                    .accessibilityLabel(viewModel.isSearchVisible ? "Close search" : "Search")
-                    .disabled(viewModel.isLocked)
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button { viewModel.toggleSearch() } label: {
+                            Image(systemName: viewModel.isSearchVisible ? "xmark.circle" : "magnifyingglass")
+                        }
+                        .accessibilityLabel(viewModel.isSearchVisible ? "Close search" : "Search")
+                    }
                 }
             }
             .overlay {
@@ -62,6 +64,12 @@ struct PDFDisplayView: View {
                     .presentationDetents([.medium, .large])
             }
             .alert("Couldn't export the pages", isPresented: $viewModel.isExportFailed) {}
+            // There's nothing to show behind a PDF that can't be opened, so OK goes back.
+            .alert("Can't open this PDF", isPresented: $viewModel.isOpenFailed) {
+                Button("OK", role: .cancel) { dismiss() }
+            } message: {
+                Text("The file may be damaged, or it isn't a PDF.")
+            }
             .onAppear { viewModel.loadDocumentIfNeeded() }
             .onDisappear {
                 viewModel.cancelSearch()

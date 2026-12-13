@@ -15,6 +15,7 @@ final class PDFViewModel: BaseViewModel {
     @Published private(set) var document: PDFDocument?
     @Published private(set) var isLocked = false
     @Published private(set) var isPasswordRejected = false
+    @Published var isOpenFailed = false
     @Published var currentPageIndex = 0
     @Published private(set) var isSearchVisible = false
     @Published var searchText = "" {
@@ -35,6 +36,7 @@ final class PDFViewModel: BaseViewModel {
     private let exportService = PDFPageExportService()
     private var exportTask: Task<Void, Never>?
     private var securityScopedURL: URL?
+    private var hasTriedLoading = false
 
     var currentMatch: PDFSearchMatch? {
         currentMatchIndex.map { matches[$0] }
@@ -59,8 +61,13 @@ final class PDFViewModel: BaseViewModel {
         isSearching == false && matches.isEmpty && trimmedSearchText.isEmpty == false
     }
 
+    // Search and Export have nothing to work on until the PDF is open and unlocked.
+    var showsDocumentActions: Bool {
+        document != nil && isLocked == false
+    }
+
     var canExport: Bool {
-        document != nil && isLocked == false && exportProgress == nil
+        showsDocumentActions && exportProgress == nil
     }
 
     var currentPageLabel: String {
@@ -80,13 +87,19 @@ final class PDFViewModel: BaseViewModel {
     }
 
     func loadDocumentIfNeeded() {
-        guard document == nil, let pdfFile else { return }
+        guard hasTriedLoading == false, let pdfFile else { return }
+        hasTriedLoading = true
         // Files from other apps and the file importer stay outside the sandbox; PDFKit reads pages lazily, so keep access open.
         if pdfFile.url.startAccessingSecurityScopedResource() {
             securityScopedURL = pdfFile.url
         }
-        document = PDFDocument(url: pdfFile.url)
-        isLocked = document?.isLocked == true
+        // A damaged file either fails to load or loads with no pages.
+        guard let loadedDocument = PDFDocument(url: pdfFile.url), loadedDocument.pageCount > 0 else {
+            isOpenFailed = true
+            return
+        }
+        document = loadedDocument
+        isLocked = loadedDocument.isLocked
     }
 
     // The password only lives in the PDFDocument while the PDF is open; it's never stored.
