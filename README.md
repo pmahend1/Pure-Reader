@@ -1,21 +1,21 @@
 # Pure Reader
 
-Pure Reader is a simple, no-nonsense PDF viewer designed with your privacy in mind. I believe that reading should be a distraction-free experience, without compromising your personal data.
+Pure Reader is a simple, no-nonsense PDF reader for iPhone and iPad, designed with your privacy in mind. I believe reading should be distraction-free, without giving up your personal data.
 
-Tired of apps that have too many ads or track your reading habits?
+Tired of apps that are full of ads or track your reading habits? Pure Reader has no ads, no accounts and no tracking. It never connects to the internet, and your PDFs never leave your device.
 
- Pure Reader offers a clean, intuitive interface focused solely on delivering your PDFs. No hidden agendas, just pure reading.
+Mission: To provide a reliable, privacy-centric PDF reading experience for everyone.
 
-Mission: To provide a reliable, privacy-centric PDF viewing experience for everyone.
+## Key features
 
-Key features:
+- **Search inside a PDF.** See every match in a results list with the page number and surrounding text, then tap a result or step through matches to jump straight to it.
+- **On-device AI summary.** Get a short summary of a PDF from Apple Intelligence, generated entirely on your device. Requires iOS 26 or later and a device that supports Apple Intelligence.
+- **Export pages as JPG images.** Export the current page or the whole document, then save the images to Photos or Files, or send them to another app.
+- **Password-protected PDFs.** Pure Reader asks for the password when you open the file. The password is never saved.
+- **Open PDFs from other apps.** Use Share or Open In from Files, Mail, Safari and other apps to open a PDF in Pure Reader.
+- **Your PDFs at a glance.** The Home screen shows the PDFs you put in Pure Reader's folder in the Files app as a grid of page previews or as a list with date, size and page count, newest first.
+- **Private by design.** No data collection, no analytics, no third-party code and no network access.
 
-- Simple and easy to use.
-- Respects your privacy.
-- Core PDF viewing functionality.
-- Opens password-protected PDFs. The password is never saved.
-- Exports pages as JPEG images, one page or the whole document.
-
-If you have any feedback or suggestions, please don't hesitate to [contact](./Support.md#contact).
+If you have any feedback or suggestions, please don't hesitate to [contact me](./Support.md#contact).
 
 Enjoy reading without compromise!
