@@ -3,6 +3,8 @@
 Runs the unit tests with code coverage, prints the app's line coverage by folder, and fails below a minimum.
 
 .DESCRIPTION
+Only the folders in $countedFolders count toward the minimum. Views are left out, because unit tests can't
+meaningfully test SwiftUI bodies; they're covered only incidentally, when the test host launches the app.
 CI runs this too (.github/workflows/unit-tests.yml), so a local run gives the same result as a PR.
 Pass -ResultBundle to check an existing result bundle without running the tests.
 
@@ -16,8 +18,8 @@ Pass -ResultBundle to check an existing result bundle without running the tests.
 ./Invoke-TestCoverage.ps1 -ResultBundle TestResults.xcresult -MinimumLineCoverage 75
 #>
 param(
-    # Coverage was 37.7–38.1% on 2026-12-13; it varies a little between runs. The target is 97%, after the App Store release.
-    [double] $MinimumLineCoverage = 35,
+    # Counted coverage was 71.4–72.2% on 2026-12-13. The target is 97%, after the App Store release.
+    [double] $MinimumLineCoverage = 69,
     [string] $ResultBundle = '',
     [string] $Destination = 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2'
 )
@@ -27,6 +29,10 @@ Set-StrictMode -Version Latest
 
 $appTarget = 'PureReader.app'
 $sourceRoot = '/PureReader/PureReader/'
+# Listed rather than excluded, so a new folder only counts once it's added here on purpose.
+$countedFolders = @('Models', 'Services', 'ViewModels')
+# The AI summary needs Apple Intelligence, which CI runners don't have. Count these again once tests use a fake model.
+$uncountedFiles = @('PDFSummaryService.swift', 'PDFSummaryViewModel.swift')
 
 function Write-Failure([string] $Message) {
     if ($env:GITHUB_ACTIONS -eq 'true') {
@@ -80,23 +86,42 @@ if ($null -eq $target) {
     throw "No coverage found for $appTarget."
 }
 
-$folders = $target.files | Group-Object {
+$folders = $target.files | Where-Object { $uncountedFiles -notcontains $_.name } | Group-Object {
     $relativePath = ($_.path -split [regex]::Escape($sourceRoot))[-1]
     $folder = Split-Path $relativePath -Parent
     if ($folder -eq '') { '(root)' } else { $folder }
 } | Sort-Object Name
 
-$coverage = Get-Percent $target.coveredLines $target.executableLines
+$folderSummaries = foreach ($folder in $folders) {
+    [pscustomobject]@{
+        Name       = $folder.Name
+        Covered    = ($folder.Group | Measure-Object coveredLines -Sum).Sum
+        Executable = ($folder.Group | Measure-Object executableLines -Sum).Sum
+        IsCounted  = $countedFolders -contains $folder.Name
+    }
+}
+$counted = @($folderSummaries | Where-Object IsCounted -EQ $true)
+if ($counted.Count -eq 0) {
+    throw "None of the counted folders ($($countedFolders -join ', ')) has coverage."
+}
+$countedCovered = ($counted | Measure-Object Covered -Sum).Sum
+$countedExecutable = ($counted | Measure-Object Executable -Sum).Sum
+$coverage = Get-Percent $countedCovered $countedExecutable
+$wholeAppCoverage = Get-Percent $target.coveredLines $target.executableLines
+
 $lines = @(
     '## Line coverage: {0:F1}% (minimum {1}%)' -f $coverage, $MinimumLineCoverage
     ''
-    '| Folder | Coverage | Lines |'
-    '|---|---:|---:|'
+    'Counts {0}: {1}/{2} lines. The whole app, including views, is at {3:F1}%.' -f ($countedFolders -join ', '), $countedCovered, $countedExecutable, $wholeAppCoverage
+    ''
+    'Not counted until they can be tested without Apple Intelligence: {0}.' -f ($uncountedFiles -join ', ')
+    ''
+    '| Folder | Counted | Coverage | Lines |'
+    '|---|:---:|---:|---:|'
 )
-foreach ($folder in $folders) {
-    $covered = ($folder.Group | Measure-Object coveredLines -Sum).Sum
-    $executable = ($folder.Group | Measure-Object executableLines -Sum).Sum
-    $lines += '| {0} | {1:F1}% | {2}/{3} |' -f $folder.Name, (Get-Percent $covered $executable), $covered, $executable
+foreach ($summary in $folderSummaries) {
+    $countedMark = if ($summary.IsCounted) { 'Yes' } else { 'No' }
+    $lines += '| {0} | {1} | {2:F1}% | {3}/{4} |' -f $summary.Name, $countedMark, (Get-Percent $summary.Covered $summary.Executable), $summary.Covered, $summary.Executable
 }
 $report = $lines -join "`n"
 
