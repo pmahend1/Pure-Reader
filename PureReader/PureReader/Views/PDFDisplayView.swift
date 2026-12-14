@@ -11,6 +11,7 @@ struct PDFDisplayView: View {
     private static let resultsPanelMaxHeight: CGFloat = 280
 
     @StateObject private var viewModel: PDFViewModel
+    @StateObject private var summaryViewModel = PDFSummaryViewModel()
     @Environment(\.dismiss) private var dismiss
 
     init(pdfFile: PDFFile?) {
@@ -42,6 +43,11 @@ struct PDFDisplayView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 if viewModel.showsDocumentActions {
+                    if summaryViewModel.isOffered {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            summarizeButton
+                        }
+                    }
                     ToolbarItem(placement: .topBarTrailing) {
                         exportMenu
                     }
@@ -63,6 +69,9 @@ struct PDFDisplayView: View {
                 ShareSheet(activityItems: viewModel.exportedFileURLs)
                     .presentationDetents([.medium, .large])
             }
+            .sheet(isPresented: $summaryViewModel.isSheetPresented) {
+                PDFSummaryView(viewModel: summaryViewModel)
+            }
             .alert("Couldn't export the pages", isPresented: $viewModel.isExportFailed) {}
             // There's nothing to show behind a PDF that can't be opened, so OK goes back.
             .alert("Can't open this PDF", isPresented: $viewModel.isOpenFailed) {
@@ -74,10 +83,22 @@ struct PDFDisplayView: View {
             .onDisappear {
                 viewModel.cancelSearch()
                 viewModel.cancelExport()
+                summaryViewModel.cancel()
             }
         } else {
             Text("Invalid URL")
         }
+    }
+
+    private var summarizeButton: some View {
+        Button {
+            if let document = viewModel.document {
+                summaryViewModel.showSummary(of: document)
+            }
+        } label: {
+            Image(systemName: "sparkles")
+        }
+        .accessibilityLabel("Summarize")
     }
 
     private var exportMenu: some View {
