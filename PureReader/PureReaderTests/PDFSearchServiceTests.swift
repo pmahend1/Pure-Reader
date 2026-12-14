@@ -27,6 +27,24 @@ final class PDFSearchServiceTests: XCTestCase {
         XCTAssertEqual(matchedWords, ["lorem"])
     }
 
+    func testSnippetsStartAndEndOnWholeWords() async throws {
+        let document = try Self.makeDocument()
+
+        let matches = try await Self.search("ipsum", in: document, service: PDFSearchService())
+
+        let wholeWords: Set<String> = ["lorem", "ipsum"]
+        for match in matches {
+            let snippetWords = (match.snippetPrefix + " " + match.snippetSuffix)
+                .lowercased()
+                .split(separator: " ")
+                .map(String.init)
+            XCTAssertTrue(wholeWords.isSuperset(of: snippetWords),
+                          "\(match.snippetPrefix)[\(match.matchedText)]\(match.snippetSuffix)")
+        }
+        XCTAssertTrue(matches.contains { $0.snippetPrefix.isEmpty == false })
+        XCTAssertTrue(matches.contains { $0.snippetSuffix.isEmpty == false })
+    }
+
     func testStopsAtTheSafetyLimit() async throws {
         let document = try Self.makeDocument()
 

@@ -12,10 +12,7 @@ struct HomeView: View {
     @AppStorage("homeLayout") private var layout = HomeLayout.grid
     @Environment(\.displayScale) private var displayScale
     @Binding var incomingURL: URL?
-    let columns = [
-        GridItem(.flexible(minimum: 100, maximum: 300)),
-        GridItem(.flexible(minimum: 100, maximum: 300)),
-    ]
+    let columns = [GridItem(.adaptive(minimum: 120, maximum: 180))]
     var body: some View {
         NavigationStack(path: $viewModel.navigationPath) {
             ScrollView {
