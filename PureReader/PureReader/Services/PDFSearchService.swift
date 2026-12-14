@@ -90,8 +90,12 @@ public final class PDFSearchService {
         guard matchRange.location != NSNotFound,
               NSMaxRange(matchRange) <= pageText.length else { return nil }
 
-        let prefixStart = max(0, matchRange.location - snippetRadius)
-        let suffixEnd = min(pageText.length, NSMaxRange(matchRange) + snippetRadius)
+        let prefixStart = wordAlignedStart(max(0, matchRange.location - snippetRadius),
+                                           before: matchRange.location,
+                                           in: pageText)
+        let suffixEnd = wordAlignedEnd(min(pageText.length, NSMaxRange(matchRange) + snippetRadius),
+                                       after: NSMaxRange(matchRange),
+                                       in: pageText)
         let prefixRange = NSRange(location: prefixStart, length: matchRange.location - prefixStart)
         let suffixRange = NSRange(location: NSMaxRange(matchRange), length: suffixEnd - NSMaxRange(matchRange))
 
@@ -101,6 +105,28 @@ public final class PDFSearchService {
                               snippetPrefix: collapsedWhitespace(pageText.substring(with: prefixRange)),
                               matchedText: collapsedWhitespace(pageText.substring(with: matchRange)),
                               snippetSuffix: collapsedWhitespace(pageText.substring(with: suffixRange)))
+    }
+
+    // A snippet cut inside a word starts at the next whole word instead, unless the cut word is all there is.
+    private static func wordAlignedStart(_ start: Int, before end: Int, in text: NSString) -> Int {
+        guard start > 0, isWhitespace(at: start - 1, in: text) == false else { return start }
+        let space = text.rangeOfCharacter(from: .whitespacesAndNewlines,
+                                          options: [],
+                                          range: NSRange(location: start, length: end - start))
+        return space.location == NSNotFound ? start : NSMaxRange(space)
+    }
+
+    private static func wordAlignedEnd(_ end: Int, after start: Int, in text: NSString) -> Int {
+        guard end < text.length, isWhitespace(at: end, in: text) == false else { return end }
+        let space = text.rangeOfCharacter(from: .whitespacesAndNewlines,
+                                          options: .backwards,
+                                          range: NSRange(location: start, length: end - start))
+        return space.location == NSNotFound ? end : space.location
+    }
+
+    private static func isWhitespace(at index: Int, in text: NSString) -> Bool {
+        let range = NSRange(location: index, length: 1)
+        return text.rangeOfCharacter(from: .whitespacesAndNewlines, options: [], range: range).location != NSNotFound
     }
 
     // Keeps a single leading/trailing space so "the" + "invoice" doesn't render as "theinvoice".

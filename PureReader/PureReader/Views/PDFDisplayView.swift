@@ -39,7 +39,7 @@ struct PDFDisplayView: View {
                                    currentPageIndex: $viewModel.currentPageIndex)
                 }
             }
-            .navigationTitle(pdfFile.fileName)
+            .navigationTitle(pdfFile.displayName)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 if viewModel.showsDocumentActions {

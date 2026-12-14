@@ -8,10 +8,8 @@
 import Foundation
 
 struct PDFFile: Hashable {
-    var fileName: String {
-        get {
-            return url.lastPathComponent
-        }
+    var displayName: String {
+        url.deletingPathExtension().lastPathComponent
     }
     var url: URL
 
