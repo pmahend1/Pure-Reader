@@ -388,6 +388,16 @@
         }
       }
     },
+    "No readable text was found in this PDF." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se ha encontrado texto legible en este PDF."
+          }
+        }
+      }
+    },
     "No Text to Summarize" : {
       "localizations" : {
         "es" : {
@@ -472,6 +482,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Coincidencia anterior"
+          }
+        }
+      }
+    },
+    "Reading scanned pages %lld of %lld…" : {
+      "comment" : "Summary progress: the scanned page being read, then how many scanned pages there are.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Reading scanned pages %1$lld of %2$lld…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leyendo páginas escaneadas %1$lld de %2$lld…"
           }
         }
       }
@@ -615,16 +642,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este dispositivo no es compatible con Apple Intelligence."
-          }
-        }
-      }
-    },
-    "This PDF has no selectable text. Scanned pages can't be summarized yet." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Este PDF no tiene texto seleccionable. Las páginas escaneadas aún no se pueden resumir."
           }
         }
       }

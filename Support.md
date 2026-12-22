@@ -29,7 +29,8 @@ This page helps with any issues or questions you may have about Pure Reader. Ple
 
    - Summaries need iOS 26 or later and a device that supports Apple Intelligence. On other devices the button is hidden.
    - If you see the button but can't summarize, make sure Apple Intelligence is turned on in Settings. Right after you turn it on, it may still be downloading; try again in a few minutes.
-   - Scanned PDFs that have no selectable text can't be summarized yet, and Apple Intelligence supports a limited set of languages.
+   - Scanned pages are read on your device first, so they take a little longer. Very faint or blurry scans may not be readable.
+   - Apple Intelligence supports a limited set of languages.
 
 1. Can I save pages as images?
 

@@ -5,8 +5,8 @@
 //  Created by Prateek Mahendrakar on 12/12/26.
 //
 
+import Foundation
 import FoundationModels
-import PDFKit
 
 @available(iOS 26.0, *)
 final class PDFSummaryService {
@@ -28,8 +28,6 @@ final class PDFSummaryService {
     private static let minimumChunkCharacters = 500
 
     private let model = SystemLanguageModel(guardrails: .permissiveContentTransformations)
-    private let queue = DispatchQueue(label: "com.PrateekMahendrakar.PureReader.summary",
-                                      qos: .userInitiated)
 
     static var availability: PDFSummaryAvailability {
         switch SystemLanguageModel.default.availability {
@@ -45,11 +43,11 @@ final class PDFSummaryService {
     }
 
     // Summarizes the first `pageCount` pages. Errors are PDFSummaryError, or CancellationError.
-    func summary(of document: PDFDocument, pageCount: Int) -> AsyncThrowingStream<PDFSummaryUpdate, Error> {
+    func summary(from pageTextService: PDFPageTextService, pageCount: Int) -> AsyncThrowingStream<PDFSummaryUpdate, Error> {
         AsyncThrowingStream { continuation in
             let task = Task {
                 do {
-                    try await self.summarize(document, pageCount: pageCount, continuation: continuation)
+                    try await self.summarize(pageTextService, pageCount: pageCount, continuation: continuation)
                     continuation.finish()
                 } catch {
                     continuation.finish(throwing: Self.summaryError(for: error))
@@ -64,11 +62,11 @@ final class PDFSummaryService {
      * each chunk of pages gets a short summary, then those summaries are packed into chunks and
      * combined, until one chunk is left. Only that last answer is streamed to the reader.
      */
-    private func summarize(_ document: PDFDocument,
+    private func summarize(_ pageTextService: PDFPageTextService,
                            pageCount: Int,
                            continuation: AsyncThrowingStream<PDFSummaryUpdate, Error>.Continuation) async throws {
         continuation.yield(.progress(.readingPages))
-        let pages = await pageTexts(of: document, pageCount: pageCount)
+        let pages = try await pageTexts(from: pageTextService, pageCount: pageCount, continuation: continuation)
         var chunks = PDFTextChunker.chunks(from: pages, characterLimit: chunkCharacterLimit)
         guard chunks.isEmpty == false else { throw PDFSummaryError.noText }
 
@@ -131,20 +129,19 @@ final class PDFSummaryService {
         }
     }
 
-    // PDFDocument isn't safe to read from several threads at once, so pages are read on one serial queue.
-    private func pageTexts(of document: PDFDocument, pageCount: Int) async -> [PDFTextChunk] {
-        // PDFKit predates Sendable. Like search and export, this only reads the document on the service's queue.
-        nonisolated(unsafe) let document = document
-        return await withCheckedContinuation { continuation in
-            queue.async {
-                let pages = (0..<min(pageCount, document.pageCount)).compactMap { pageIndex -> PDFTextChunk? in
-                    guard let text = document.page(at: pageIndex)?.string else { return nil }
-                    let pageNumber = pageIndex + 1
-                    return PDFTextChunk(text: text, pageRange: pageNumber...pageNumber)
-                }
-                continuation.resume(returning: pages)
+    private func pageTexts(from pageTextService: PDFPageTextService,
+                           pageCount: Int,
+                           continuation: AsyncThrowingStream<PDFSummaryUpdate, Error>.Continuation) async throws -> [PDFTextChunk] {
+        for await update in pageTextService.pageTexts(pageCount: pageCount) {
+            switch update {
+            case .readingScannedPage(let current, let total):
+                continuation.yield(.progress(.readingScannedPages(current: current, total: total)))
+            case .finished(let pages):
+                return pages
             }
         }
+        // The stream only ends without finishing when this task is cancelled.
+        throw CancellationError()
     }
 
     private static var options: GenerationOptions {
