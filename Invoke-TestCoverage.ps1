@@ -21,7 +21,7 @@ param(
     # Counted coverage was 62.5% on 2026-12-13. The target is 97%, after the App Store release.
     [double] $MinimumLineCoverage = 60,
     [string] $ResultBundle = '',
-    [string] $Destination = 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.2'
+    [string] $Destination = 'platform=iOS Simulator,name=iPhone 18 Pro,OS=latest'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -69,6 +69,8 @@ function Get-Percent([int] $Covered, [int] $Executable) {
     }
     return 100.0 * $Covered / $Executable
 }
+
+& (Join-Path $PSScriptRoot 'Select-Xcode.ps1')
 
 if ($ResultBundle -eq '') {
     $ResultBundle = Join-Path $PSScriptRoot 'TestResults.xcresult'
