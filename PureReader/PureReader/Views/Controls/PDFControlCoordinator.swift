@@ -10,25 +10,58 @@ import SwiftUI
 
 /*
  * Remembers what has already been applied to the PDFView, so updateUIView only touches what changed,
- * and reports the page the reader scrolls to back to SwiftUI.
+ * and reports the page the reader scrolls to and the text they select back to SwiftUI.
  */
 final class PDFControlCoordinator {
     var displayedDocument: PDFDocument?
     var appliedHighlights = [PDFSelection]()
     var appliedFocus: PDFSelection?
     var currentPageIndex: Binding<Int>?
-    private var pageChangeObserver: NSObjectProtocol?
+    var selection: Binding<PDFSelection?>?
+    let drawingOverlayProvider = PDFDrawingOverlayProvider()
+    private var hasReportedSelection = false
+    private var observers = [NSObjectProtocol]()
 
     deinit {
-        if let pageChangeObserver {
-            NotificationCenter.default.removeObserver(pageChangeObserver)
+        observers.forEach { NotificationCenter.default.removeObserver($0) }
+    }
+
+    func setDrawing(_ isDrawing: Bool, inkColor: UIColor, in pdfView: PDFView) {
+        if drawingOverlayProvider.inkColor != inkColor {
+            drawingOverlayProvider.inkColor = inkColor
         }
+        guard drawingOverlayProvider.isDrawing != isDrawing else { return }
+        drawingOverlayProvider.isDrawing = isDrawing
+        pdfView.isInMarkupMode = isDrawing
+        // One finger draws, so scrolling takes two.
+        Self.scrollView(in: pdfView)?.panGestureRecognizer.minimumNumberOfTouches = isDrawing ? 2 : 1
+    }
+
+    // The view model clears its selection once it's marked up; a selection it hasn't been told about yet is left alone.
+    func clearSelectionIfNeeded(in pdfView: PDFView) {
+        guard hasReportedSelection, selection?.wrappedValue == nil else { return }
+        hasReportedSelection = false
+        pdfView.clearSelection()
+    }
+
+    func observeSelectionChanges(of pdfView: PDFView) {
+        observers.append(NotificationCenter.default.addObserver(forName: .PDFViewSelectionChanged,
+                                                                object: pdfView,
+                                                                queue: .main) { [weak self, weak pdfView] _ in
+            DispatchQueue.main.async {
+                guard let self, let pdfView else { return }
+                let currentSelection = pdfView.currentSelection
+                let selectedText = currentSelection?.string ?? ""
+                self.hasReportedSelection = selectedText.isEmpty == false
+                self.selection?.wrappedValue = self.hasReportedSelection ? currentSelection : nil
+            }
+        })
     }
 
     func observePageChanges(of pdfView: PDFView) {
-        pageChangeObserver = NotificationCenter.default.addObserver(forName: .PDFViewPageChanged,
-                                                                    object: pdfView,
-                                                                    queue: .main) { [weak self, weak pdfView] _ in
+        observers.append(NotificationCenter.default.addObserver(forName: .PDFViewPageChanged,
+                                                                object: pdfView,
+                                                                queue: .main) { [weak self, weak pdfView] _ in
             guard let pdfView,
                   let page = pdfView.currentPage,
                   let document = pdfView.document else { return }
@@ -39,6 +72,15 @@ final class PDFControlCoordinator {
                       currentPageIndex.wrappedValue != pageIndex else { return }
                 currentPageIndex.wrappedValue = pageIndex
             }
+        })
+    }
+
+    private static func scrollView(in view: UIView) -> UIScrollView? {
+        for subview in view.subviews {
+            if let scrollView = subview as? UIScrollView ?? scrollView(in: subview) {
+                return scrollView
+            }
         }
+        return nil
     }
 }

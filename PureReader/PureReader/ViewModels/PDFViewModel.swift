@@ -61,13 +61,18 @@ final class PDFViewModel: BaseViewModel {
         isSearching == false && matches.isEmpty && trimmedSearchText.isEmpty == false
     }
 
-    // Search and Export have nothing to work on until the PDF is open and unlocked.
+    // These actions have nothing to work on until the PDF is open and unlocked.
     var showsDocumentActions: Bool {
         document != nil && isLocked == false
     }
 
     var canExport: Bool {
         showsDocumentActions && exportProgress == nil
+    }
+
+    // Some protected PDFs open without a password but don't allow annotations.
+    var canAnnotate: Bool {
+        showsDocumentActions && document?.allowsCommenting == true
     }
 
     var currentPageLabel: String {
@@ -110,10 +115,16 @@ final class PDFViewModel: BaseViewModel {
     }
 
     func toggleSearch() {
-        isSearchVisible.toggle()
-        if isSearchVisible == false {
-            searchText = "" // didSet cancels the running search and clears results
+        if isSearchVisible {
+            closeSearch()
+        } else {
+            isSearchVisible = true
         }
+    }
+
+    func closeSearch() {
+        isSearchVisible = false
+        searchText = "" // didSet cancels the running search and clears results
     }
 
     func cancelSearch() {

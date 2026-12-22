@@ -18,6 +18,10 @@ struct PDFControlView: UIViewRepresentable {
     var pdfDocument: PDFDocument?
     var highlightedSelections: [PDFSelection] = []
     var focusedSelection: PDFSelection?
+    var isDrawing = false
+    var inkColor = UIColor.red
+    var onStroke: (UIBezierPath, PDFPage) -> Void = { _, _ in }
+    @Binding var selection: PDFSelection?
     @Binding var currentPageIndex: Int
 
     func makeCoordinator() -> PDFControlCoordinator {
@@ -27,13 +31,18 @@ struct PDFControlView: UIViewRepresentable {
     func makeUIView(context: Context) -> PDFView {
         let pdfView = PDFView()
         pdfView.autoScales = true
+        // PDFView ignores a provider that's set after the document.
+        pdfView.pageOverlayViewProvider = context.coordinator.drawingOverlayProvider
         context.coordinator.observePageChanges(of: pdfView)
+        context.coordinator.observeSelectionChanges(of: pdfView)
         return pdfView
     }
 
     func updateUIView(_ pdfView: PDFView, context: Context) {
         let coordinator = context.coordinator
         coordinator.currentPageIndex = $currentPageIndex
+        coordinator.selection = $selection
+        coordinator.drawingOverlayProvider.onStroke = onStroke
 
         // Assigning a document resets PDFView to page 1, so only do it when it really changed.
         let documentChanged = coordinator.displayedDocument !== pdfDocument
@@ -41,6 +50,9 @@ struct PDFControlView: UIViewRepresentable {
             coordinator.displayedDocument = pdfDocument
             pdfView.document = pdfDocument
         }
+
+        coordinator.setDrawing(isDrawing, inkColor: inkColor, in: pdfView)
+        coordinator.clearSelectionIfNeeded(in: pdfView)
 
         let highlightsChanged = highlightedSelections.elementsEqual(coordinator.appliedHighlights, by: ===) == false
         let focusChanged = coordinator.appliedFocus !== focusedSelection

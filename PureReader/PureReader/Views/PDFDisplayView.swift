@@ -12,6 +12,7 @@ struct PDFDisplayView: View {
 
     @StateObject private var viewModel: PDFViewModel
     @StateObject private var summaryViewModel = PDFSummaryViewModel()
+    @StateObject private var annotationViewModel = PDFAnnotationViewModel()
     @Environment(\.dismiss) private var dismiss
 
     init(pdfFile: PDFFile?) {
@@ -36,16 +37,38 @@ struct PDFDisplayView: View {
                     PDFControlView(pdfDocument: viewModel.document,
                                    highlightedSelections: viewModel.highlightedSelections,
                                    focusedSelection: viewModel.focusedSelection,
+                                   isDrawing: annotationViewModel.isDrawing,
+                                   inkColor: annotationViewModel.selectedColor.uiColor,
+                                   onStroke: annotationViewModel.addDrawing,
+                                   selection: $annotationViewModel.selection,
                                    currentPageIndex: $viewModel.currentPageIndex)
+                    if annotationViewModel.isAnnotating {
+                        Divider()
+                        PDFAnnotationBarView(viewModel: annotationViewModel)
+                    }
                 }
             }
             .navigationTitle(pdfFile.displayName)
             .navigationBarTitleDisplayMode(.inline)
+            // Cancel takes the place of Back, so leaving can't silently lose unsaved annotations.
+            .navigationBarBackButtonHidden(annotationViewModel.isAnnotating)
             .toolbar {
-                if viewModel.showsDocumentActions {
+                if annotationViewModel.isAnnotating {
+                    ToolbarItem(placement: .cancellationAction) {
+                        cancelAnnotatingButton
+                    }
+                    ToolbarItem(placement: .confirmationAction) {
+                        saveCopyButton(for: pdfFile)
+                    }
+                } else if viewModel.showsDocumentActions {
                     if summaryViewModel.isOffered {
                         ToolbarItem(placement: .topBarTrailing) {
                             summarizeButton
+                        }
+                    }
+                    if viewModel.canAnnotate {
+                        ToolbarItem(placement: .topBarTrailing) {
+                            annotateButton
                         }
                     }
                     ToolbarItem(placement: .topBarTrailing) {
@@ -65,6 +88,11 @@ struct PDFDisplayView: View {
                     PDFExportProgressView(progress: progress) { viewModel.cancelExport() }
                 }
             }
+            .overlay {
+                if annotationViewModel.isSaving {
+                    savingOverlay
+                }
+            }
             .sheet(isPresented: $viewModel.isShareSheetPresented) {
                 ShareSheet(activityItems: viewModel.exportedFileURLs)
                     .presentationDetents([.medium, .large])
@@ -73,6 +101,12 @@ struct PDFDisplayView: View {
                 PDFSummaryView(viewModel: summaryViewModel)
             }
             .alert("Couldn't export the pages", isPresented: $viewModel.isExportFailed) {}
+            .alert("Saved a copy", isPresented: $annotationViewModel.isSavedAlertPresented) {} message: {
+                Text("“\(annotationViewModel.savedCopyName)” is on the Home screen. The original PDF wasn't changed.")
+            }
+            .alert("Couldn't save the copy", isPresented: $annotationViewModel.isSaveFailed) {} message: {
+                Text("Your annotations are still here. Check that your device has free space, then try again.")
+            }
             // There's nothing to show behind a PDF that can't be opened, so OK goes back.
             .alert("Can't open this PDF", isPresented: $viewModel.isOpenFailed) {
                 Button("OK", role: .cancel) { dismiss() }
@@ -99,6 +133,49 @@ struct PDFDisplayView: View {
             Image(systemName: "sparkles")
         }
         .accessibilityLabel("Summarize")
+    }
+
+    private var annotateButton: some View {
+        Button {
+            viewModel.closeSearch()
+            annotationViewModel.startAnnotating()
+        } label: {
+            Image(systemName: "pencil.tip.crop.circle")
+        }
+        .accessibilityLabel("Annotate")
+        .disabled(viewModel.canExport == false)
+    }
+
+    private var cancelAnnotatingButton: some View {
+        Button("Cancel") { annotationViewModel.cancel() }
+            .disabled(annotationViewModel.isSaving)
+            .confirmationDialog("Discard your annotations?",
+                                isPresented: $annotationViewModel.isDiscardConfirmationPresented,
+                                titleVisibility: .visible) {
+                Button("Discard", role: .destructive) { annotationViewModel.discardChanges() }
+                Button("Keep Annotating", role: .cancel) {}
+            }
+    }
+
+    private func saveCopyButton(for pdfFile: PDFFile) -> some View {
+        Button("Save a Copy") {
+            guard let document = viewModel.document else { return }
+            Task {
+                // The open document already matches the copy, so only its name changes, for the title and later saves.
+                if let copy = await annotationViewModel.saveCopy(of: document, originalName: pdfFile.displayName) {
+                    viewModel.pdfFile = copy
+                }
+            }
+        }
+        .disabled(annotationViewModel.canSave == false)
+    }
+
+    private var savingOverlay: some View {
+        ProgressView("Saving…")
+            .padding(24)
+            .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Color.black.opacity(0.2))
     }
 
     private var exportMenu: some View {

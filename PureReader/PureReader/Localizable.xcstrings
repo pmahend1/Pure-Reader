@@ -87,6 +87,28 @@
         }
       }
     },
+    "(annotated)" : {
+      "comment" : "Added to the file name of an annotated copy, as in Report (annotated).",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "(anotado)"
+          }
+        }
+      }
+    },
+    "Annotate" : {
+      "comment" : "Accessibility label of the button that starts annotating the PDF.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anotar"
+          }
+        }
+      }
+    },
     "Apple Intelligence can't summarize text in this PDF's language." : {
       "localizations" : {
         "es" : {
@@ -137,6 +159,17 @@
         }
       }
     },
+    "Blue" : {
+      "comment" : "Annotation color.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Azul"
+          }
+        }
+      }
+    },
     "Can't open this PDF" : {
       "comment" : "Alert title when a file can't be read as a PDF.",
       "localizations" : {
@@ -166,6 +199,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cerrar búsqueda"
+          }
+        }
+      }
+    },
+    "Color" : {
+      "comment" : "Accessibility label of the annotation color menu.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Color"
           }
         }
       }
@@ -211,6 +255,16 @@
         }
       }
     },
+    "Couldn't save the copy" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo guardar la copia"
+          }
+        }
+      }
+    },
     "Couldn't Summarize This PDF" : {
       "localizations" : {
         "es" : {
@@ -238,12 +292,55 @@
         }
       }
     },
+    "Discard" : {
+      "comment" : "Removes the annotations that haven't been saved.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Descartar"
+          }
+        }
+      }
+    },
+    "Discard your annotations?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Descartar tus anotaciones?"
+          }
+        }
+      }
+    },
     "Done" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "OK"
+          }
+        }
+      }
+    },
+    "Draw" : {
+      "comment" : "Accessibility label of the freehand drawing tool.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dibujar"
+          }
+        }
+      }
+    },
+    "Draw with one finger. Scroll with two." : {
+      "comment" : "Hint above the annotation tools while drawing.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dibuja con un dedo. Desplázate con dos."
           }
         }
       }
@@ -329,6 +426,28 @@
         }
       }
     },
+    "Green" : {
+      "comment" : "Annotation color.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verde"
+          }
+        }
+      }
+    },
+    "Highlight" : {
+      "comment" : "Accessibility label of the button that highlights the selected text.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Resaltar"
+          }
+        }
+      }
+    },
     "Incorrect password. Try again." : {
       "comment" : "Shown when the password entered for a PDF is wrong.",
       "localizations" : {
@@ -352,6 +471,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "URL no válida"
+          }
+        }
+      }
+    },
+    "Keep Annotating" : {
+      "comment" : "Closes the discard confirmation and keeps the annotations.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seguir anotando"
           }
         }
       }
@@ -513,6 +643,58 @@
         }
       }
     },
+    "Red" : {
+      "comment" : "Annotation color.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rojo"
+          }
+        }
+      }
+    },
+    "Redo" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rehacer"
+          }
+        }
+      }
+    },
+    "Save a Copy" : {
+      "comment" : "Saves the annotated PDF as a new file.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardar una copia"
+          }
+        }
+      }
+    },
+    "Saved a copy" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia guardada"
+          }
+        }
+      }
+    },
+    "Saving…" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guardando…"
+          }
+        }
+      }
+    },
     "Search" : {
       "comment" : "Search field placeholder and the accessibility label of the search button.",
       "localizations" : {
@@ -520,6 +702,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Buscar"
+          }
+        }
+      }
+    },
+    "Select text to highlight or underline it." : {
+      "comment" : "Hint above the annotation tools.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selecciona texto para resaltarlo o subrayarlo."
           }
         }
       }
@@ -677,6 +870,27 @@
         }
       }
     },
+    "Underline" : {
+      "comment" : "Accessibility label of the button that underlines the selected text.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subrayar"
+          }
+        }
+      }
+    },
+    "Undo" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deshacer"
+          }
+        }
+      }
+    },
     "Unlock" : {
       "comment" : "Button that opens a password-protected PDF.",
       "localizations" : {
@@ -684,6 +898,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Desbloquear"
+          }
+        }
+      }
+    },
+    "Yellow" : {
+      "comment" : "Annotation color.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amarillo"
+          }
+        }
+      }
+    },
+    "Your annotations are still here. Check that your device has free space, then try again." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus anotaciones siguen aquí. Comprueba que el dispositivo tenga espacio libre e inténtalo de nuevo."
+          }
+        }
+      }
+    },
+    "“%@” is on the Home screen. The original PDF wasn't changed." : {
+      "comment" : "Shown after saving. The placeholder is the name of the copy.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "«%@» está en la pantalla de inicio. El PDF original no se modificó."
           }
         }
       }
