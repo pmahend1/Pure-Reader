@@ -2,9 +2,9 @@ name: Unit tests
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, 'release/**']
   push:
-    branches: [main]
+    branches: [main, 'release/**']
 
 concurrency:
   group: unit-tests-${{ github.ref }}
