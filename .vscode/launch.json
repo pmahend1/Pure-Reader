@@ -1,0 +1,15 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "SweetPad: Build and Run",
+            "type": "sweetpad-lldb",
+            "request": "launch"
+        },
+        {
+            "name": "SweetPad: Attach to running app",
+            "type": "sweetpad-lldb",
+            "request": "attach"
+        }
+    ]
+}
