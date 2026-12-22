@@ -1,0 +1,4 @@
+{
+    "sweetpad.shellEnv.shell": "/bin/zsh",
+    "sweetpad.buildServer.provider": "xcode-build-server"
+}
