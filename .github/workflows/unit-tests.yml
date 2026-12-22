@@ -18,10 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Select Xcode 27.2
-        run: sudo xcode-select -s /Applications/Xcode_27.2.app
-
-      # The minimum line coverage is set in Invoke-TestCoverage.ps1, so a local run gives the same result.
+      # The script sets the minimum line coverage and picks the Xcode in .xcode-version, so a local run matches this one.
       - name: Run unit tests and check line coverage
         shell: pwsh
         run: ./Invoke-TestCoverage.ps1
