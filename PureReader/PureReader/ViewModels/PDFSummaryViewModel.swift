@@ -21,6 +21,8 @@ final class PDFSummaryViewModel: BaseViewModel {
     let isOffered = PDFSummaryViewModel.currentAvailability != .unsupported
 
     private var document: PDFDocument?
+    // Kept while the PDF is open, so scanned pages are only read once.
+    private var pageTextService: PDFPageTextService?
     private var summaryTask: Task<Void, Never>?
 
     var progressMessage: String {
@@ -28,6 +30,8 @@ final class PDFSummaryViewModel: BaseViewModel {
         switch progress {
         case .readingPages:
             return String(localized: "Reading the PDF…")
+        case .readingScannedPages(let current, let total):
+            return String(localized: "Reading scanned pages \(current) of \(total)…")
         case .summarizingPages(let pageRange) where pageRange.count == 1:
             return String(localized: "Summarizing page \(pageRange.lowerBound)…")
         case .summarizingPages(let pageRange):
@@ -50,7 +54,10 @@ final class PDFSummaryViewModel: BaseViewModel {
     }
 
     func showSummary(of document: PDFDocument) {
-        self.document = document
+        if self.document !== document {
+            self.document = document
+            pageTextService = PDFPageTextService(document: document)
+        }
         isSheetPresented = true
         if case .finished = state {
             return
@@ -83,7 +90,7 @@ final class PDFSummaryViewModel: BaseViewModel {
         isCopied = false
 
         let availability = Self.currentAvailability
-        guard #available(iOS 26.0, *), availability == .ready, let document else {
+        guard #available(iOS 26.0, *), availability == .ready, let pageTextService else {
             state = .unavailable(availability)
             return
         }
@@ -93,7 +100,7 @@ final class PDFSummaryViewModel: BaseViewModel {
         summaryTask = Task { @MainActor [weak self] in
             var summary = ""
             do {
-                for try await update in service.summary(of: document, pageCount: Self.maximumPageCount) {
+                for try await update in service.summary(from: pageTextService, pageCount: Self.maximumPageCount) {
                     guard let self, Task.isCancelled == false else { return }
                     switch update {
                     case .progress(let progress):

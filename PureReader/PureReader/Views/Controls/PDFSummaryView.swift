@@ -114,7 +114,7 @@ struct PDFSummaryView: View {
         case .noText:
             ContentUnavailableView("No Text to Summarize",
                                    systemImage: "doc.text.magnifyingglass",
-                                   description: Text("This PDF has no selectable text. Scanned pages can't be summarized yet."))
+                                   description: Text("No readable text was found in this PDF."))
         case .unsupportedLanguage:
             ContentUnavailableView("Language Not Supported",
                                    systemImage: "globe",

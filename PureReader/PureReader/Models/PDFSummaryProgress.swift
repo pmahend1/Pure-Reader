@@ -9,6 +9,7 @@ import Foundation
 
 enum PDFSummaryProgress {
     case readingPages
+    case readingScannedPages(current: Int, total: Int)
     case summarizingPages(ClosedRange<Int>)
     case combining
 }
