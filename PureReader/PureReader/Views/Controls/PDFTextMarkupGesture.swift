@@ -6,12 +6,12 @@
 import PDFKit
 import UIKit
 
-// Lets one finger drag over text to mark it up, tinting the words on the way and reporting them when the finger lifts.
+// Lets one finger drag over text to mark it up. Tints the words on the way, then reports them, or nil if there were none.
 final class PDFTextMarkupGesture: NSObject {
     private static let previewOpacity: CGFloat = 0.4
 
     var color = UIColor.yellow
-    var onTextMarked: ((PDFSelection) -> Void)?
+    var onDragEnded: ((PDFSelection?) -> Void)?
 
     var isEnabled: Bool {
         get { recognizer.isEnabled }
@@ -47,9 +47,7 @@ final class PDFTextMarkupGesture: NSObject {
             markText(upTo: location, in: pdfView)
             let text = markedText
             reset(pdfView)
-            if let text {
-                onTextMarked?(text)
-            }
+            onDragEnded?(text)
         case .cancelled, .failed:
             reset(pdfView)
         default:

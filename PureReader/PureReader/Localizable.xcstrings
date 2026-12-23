@@ -204,7 +204,7 @@
       }
     },
     "Color" : {
-      "comment" : "Accessibility label of the annotation color menu.",
+      "comment" : "Label of the annotation color menu.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -335,7 +335,7 @@
       }
     },
     "Draw" : {
-      "comment" : "Accessibility label of the freehand drawing tool.",
+      "comment" : "Label of the freehand drawing tool.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -449,7 +449,7 @@
       }
     },
     "Highlight" : {
-      "comment" : "Accessibility label of the highlighter tool.",
+      "comment" : "Label of the highlighter tool.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -535,6 +535,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "No se ha encontrado texto legible en este PDF."
+          }
+        }
+      }
+    },
+    "No text here. Scroll with two fingers, or try Draw." : {
+      "comment" : "Shown above the annotation tools when a drag with Highlight or Underline finds no text.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aquí no hay texto. Desplázate con dos dedos o usa Dibujar."
           }
         }
       }
@@ -882,7 +893,7 @@
       }
     },
     "Underline" : {
-      "comment" : "Accessibility label of the underlining tool.",
+      "comment" : "Label of the underlining tool.",
       "localizations" : {
         "es" : {
           "stringUnit" : {

@@ -44,8 +44,8 @@ final class PDFAnnotationViewModelTests: XCTestCase {
         let text = try AnnotationSamplePDF.selection(on: XCTUnwrap(document.page(at: 0)))
         viewModel.toggleTool(.underline)
 
-        viewModel.markUp(text)
-        viewModel.markUp(text)
+        viewModel.finishTextDrag(over: text)
+        viewModel.finishTextDrag(over: text)
 
         XCTAssertEqual(annotationCount, 2)
         XCTAssertEqual(viewModel.tool, .underline)
@@ -54,11 +54,28 @@ final class PDFAnnotationViewModelTests: XCTestCase {
     func testTextIsNotMarkedUpWithoutAMarkupTool() throws {
         let text = try AnnotationSamplePDF.selection(on: XCTUnwrap(document.page(at: 0)))
 
-        viewModel.markUp(text)
+        viewModel.finishTextDrag(over: text)
         viewModel.toggleTool(.draw)
-        viewModel.markUp(text)
+        viewModel.finishTextDrag(over: text)
 
         XCTAssertEqual(annotationCount, 0)
+    }
+
+    func testDragWithoutTextExplainsWhyUntilTheNextAction() throws {
+        let text = try AnnotationSamplePDF.selection(on: XCTUnwrap(document.page(at: 0)))
+        viewModel.toggleTool(.highlight)
+        let toolHint = viewModel.hint
+
+        viewModel.finishTextDrag(over: nil)
+        XCTAssertNotEqual(viewModel.hint, toolHint)
+        XCTAssertFalse(viewModel.canUndo)
+
+        viewModel.finishTextDrag(over: text)
+        XCTAssertEqual(viewModel.hint, toolHint)
+
+        viewModel.finishTextDrag(over: nil)
+        viewModel.toggleTool(.draw)
+        XCTAssertFalse(viewModel.hasMissedText)
     }
 
     func testMarkupAcrossPagesIsUndoneAndRedoneAsOneChange() throws {

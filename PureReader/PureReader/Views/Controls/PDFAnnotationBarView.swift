@@ -12,7 +12,9 @@ struct PDFAnnotationBarView: View {
         VStack(spacing: 8) {
             Text(viewModel.hint)
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .fontWeight(viewModel.hasMissedText ? .semibold : .regular)
+                .foregroundStyle(viewModel.hasMissedText ? .primary : .secondary)
+                .multilineTextAlignment(.center)
             HStack(spacing: 0) {
                 toolButton("Highlight", systemImage: "highlighter", tool: .highlight)
                 toolButton("Underline", systemImage: "underline", tool: .underline)
@@ -23,7 +25,6 @@ struct PDFAnnotationBarView: View {
                 barButton("Redo", systemImage: "arrow.uturn.forward") { viewModel.redo() }
                     .disabled(viewModel.canRedo == false)
             }
-            .font(.title3)
             .frame(maxWidth: 480)
         }
         .padding(.vertical, 8)
@@ -51,12 +52,12 @@ struct PDFAnnotationBarView: View {
                 }
             }
         } label: {
-            Circle()
-                .fill(Color(uiColor: viewModel.selectedColor.uiColor))
-                .strokeBorder(.secondary, lineWidth: 1)
-                .frame(width: 24, height: 24)
-                .frame(maxWidth: .infinity, minHeight: 44)
-                .contentShape(.rect)
+            barLabel("Color") {
+                Circle()
+                    .fill(Color(uiColor: viewModel.selectedColor.uiColor))
+                    .strokeBorder(.secondary, lineWidth: 1)
+                    .frame(width: 22, height: 22)
+            }
         }
         .disabled(viewModel.tool == nil)
         .accessibilityLabel("Color")
@@ -67,10 +68,23 @@ struct PDFAnnotationBarView: View {
                            systemImage: String,
                            action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Image(systemName: systemImage)
-                .frame(maxWidth: .infinity, minHeight: 44)
-                .contentShape(.rect)
+            barLabel(title) { Image(systemName: systemImage) }
         }
         .accessibilityLabel(title)
+    }
+
+    private func barLabel(_ title: LocalizedStringKey, @ViewBuilder icon: () -> some View) -> some View {
+        VStack(spacing: 2) {
+            icon()
+                .font(.title3)
+                .frame(height: 28)
+            Text(title)
+                .font(.caption2)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+        }
+        .padding(.horizontal, 2)
+        .frame(maxWidth: .infinity, minHeight: 50)
+        .contentShape(.rect)
     }
 }

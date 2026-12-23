@@ -10,6 +10,7 @@ final class PDFAnnotationViewModel: BaseViewModel {
     @Published private(set) var isAnnotating = false
     @Published private(set) var tool: PDFAnnotationTool?
     @Published private(set) var isSaving = false
+    @Published private(set) var hasMissedText = false
     @Published var selection: PDFSelection?
 
     // Yellow suits a highlight but is hard to see as a line, so each tool remembers its own color.
@@ -51,7 +52,10 @@ final class PDFAnnotationViewModel: BaseViewModel {
     }
 
     var hint: String {
-        switch tool {
+        if hasMissedText {
+            return String(localized: "No text here. Scroll with two fingers, or try Draw.")
+        }
+        return switch tool {
         case .highlight, .underline: String(localized: "Drag one finger over text. Scroll with two.")
         case .draw: String(localized: "Draw with one finger. Scroll with two.")
         case nil: String(localized: "Tap a tool, then drag on the page.")
@@ -68,6 +72,7 @@ final class PDFAnnotationViewModel: BaseViewModel {
 
     func toggleTool(_ tappedTool: PDFAnnotationTool) {
         tool = tool == tappedTool ? nil : tappedTool
+        hasMissedText = false
         // Text selected before the tool was tapped is marked up right away.
         if let selection {
             markUp(selection)
@@ -75,9 +80,12 @@ final class PDFAnnotationViewModel: BaseViewModel {
         selection = nil
     }
 
-    func markUp(_ text: PDFSelection) {
-        guard let markup = tool?.textMarkup else { return }
-        apply(annotationBuilder.markupAnnotations(for: text, markup: markup, color: selectedColor.uiColor))
+    // `text` is nil when the finger was dragged over a picture or a blank area.
+    func finishTextDrag(over text: PDFSelection?) {
+        hasMissedText = text == nil
+        if let text {
+            markUp(text)
+        }
     }
 
     func addDrawing(_ path: UIBezierPath, on page: PDFPage) {
@@ -130,6 +138,11 @@ final class PDFAnnotationViewModel: BaseViewModel {
         }
     }
 
+    private func markUp(_ text: PDFSelection) {
+        guard let markup = tool?.textMarkup else { return }
+        apply(annotationBuilder.markupAnnotations(for: text, markup: markup, color: selectedColor.uiColor))
+    }
+
     private func apply(_ change: [PDFPageAnnotation]) {
         guard change.isEmpty == false else { return }
         change.forEach { $0.addToPage() }
@@ -140,6 +153,7 @@ final class PDFAnnotationViewModel: BaseViewModel {
     private func stopAnnotating() {
         isAnnotating = false
         tool = nil
+        hasMissedText = false
         selection = nil
         appliedChanges = []
         undoneChanges = []

@@ -21,7 +21,7 @@ struct PDFControlView: UIViewRepresentable {
     var annotationTool: PDFAnnotationTool?
     var annotationColor = UIColor.red
     var onStroke: (UIBezierPath, PDFPage) -> Void = { _, _ in }
-    var onTextMarked: (PDFSelection) -> Void = { _ in }
+    var onTextDragEnded: (PDFSelection?) -> Void = { _ in }
     @Binding var selection: PDFSelection?
     @Binding var currentPageIndex: Int
 
@@ -45,7 +45,7 @@ struct PDFControlView: UIViewRepresentable {
         coordinator.currentPageIndex = $currentPageIndex
         coordinator.selection = $selection
         coordinator.drawingOverlayProvider.onStroke = onStroke
-        coordinator.textMarkupGesture.onTextMarked = onTextMarked
+        coordinator.textMarkupGesture.onDragEnded = onTextDragEnded
 
         // Assigning a document resets PDFView to page 1, so only do it when it really changed.
         let documentChanged = coordinator.displayedDocument !== pdfDocument

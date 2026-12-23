@@ -40,7 +40,7 @@ struct PDFDisplayView: View {
                                    annotationTool: annotationViewModel.tool,
                                    annotationColor: annotationViewModel.selectedColor.uiColor,
                                    onStroke: annotationViewModel.addDrawing,
-                                   onTextMarked: annotationViewModel.markUp,
+                                   onTextDragEnded: annotationViewModel.finishTextDrag,
                                    selection: $annotationViewModel.selection,
                                    currentPageIndex: $viewModel.currentPageIndex)
                     if annotationViewModel.isAnnotating {
