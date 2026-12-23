@@ -19,6 +19,8 @@ final class PDFControlCoordinator {
     var currentPageIndex: Binding<Int>?
     var selection: Binding<PDFSelection?>?
     let drawingOverlayProvider = PDFDrawingOverlayProvider()
+    let textMarkupGesture = PDFTextMarkupGesture()
+    private var annotationTool: PDFAnnotationTool?
     private var hasReportedSelection = false
     private var observers = [NSObjectProtocol]()
 
@@ -26,15 +28,18 @@ final class PDFControlCoordinator {
         observers.forEach { NotificationCenter.default.removeObserver($0) }
     }
 
-    func setDrawing(_ isDrawing: Bool, inkColor: UIColor, in pdfView: PDFView) {
-        if drawingOverlayProvider.inkColor != inkColor {
-            drawingOverlayProvider.inkColor = inkColor
+    func setAnnotationTool(_ tool: PDFAnnotationTool?, color: UIColor, in pdfView: PDFView) {
+        textMarkupGesture.color = color
+        if drawingOverlayProvider.inkColor != color {
+            drawingOverlayProvider.inkColor = color
         }
-        guard drawingOverlayProvider.isDrawing != isDrawing else { return }
-        drawingOverlayProvider.isDrawing = isDrawing
-        pdfView.isInMarkupMode = isDrawing
-        // One finger draws, so scrolling takes two.
-        Self.scrollView(in: pdfView)?.panGestureRecognizer.minimumNumberOfTouches = isDrawing ? 2 : 1
+        guard annotationTool != tool else { return }
+        annotationTool = tool
+        textMarkupGesture.isEnabled = tool?.textMarkup != nil
+        drawingOverlayProvider.isDrawing = tool == .draw
+        pdfView.isInMarkupMode = tool != nil
+        // One finger uses the tool, so scrolling takes two.
+        Self.scrollView(in: pdfView)?.panGestureRecognizer.minimumNumberOfTouches = tool == nil ? 1 : 2
     }
 
     // The view model clears its selection once it's marked up; a selection it hasn't been told about yet is left alone.

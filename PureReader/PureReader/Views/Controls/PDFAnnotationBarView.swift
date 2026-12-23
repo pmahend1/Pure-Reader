@@ -14,11 +14,9 @@ struct PDFAnnotationBarView: View {
                 .font(.footnote)
                 .foregroundStyle(.secondary)
             HStack(spacing: 0) {
-                barButton("Highlight", systemImage: "highlighter") { viewModel.markUpSelection(as: .highlight) }
-                    .disabled(viewModel.canMarkUpSelection == false)
-                barButton("Underline", systemImage: "underline") { viewModel.markUpSelection(as: .underline) }
-                    .disabled(viewModel.canMarkUpSelection == false)
-                drawButton
+                toolButton("Highlight", systemImage: "highlighter", tool: .highlight)
+                toolButton("Underline", systemImage: "underline", tool: .underline)
+                toolButton("Draw", systemImage: "scribble", tool: .draw)
                 colorMenu
                 barButton("Undo", systemImage: "arrow.uturn.backward") { viewModel.undo() }
                     .disabled(viewModel.canUndo == false)
@@ -34,15 +32,15 @@ struct PDFAnnotationBarView: View {
         .background(.bar)
     }
 
-    private var drawButton: some View {
-        barButton("Draw", systemImage: "scribble") { viewModel.toggleDrawing() }
+    private func toolButton(_ title: LocalizedStringKey, systemImage: String, tool: PDFAnnotationTool) -> some View {
+        barButton(title, systemImage: systemImage) { viewModel.toggleTool(tool) }
             .background {
-                if viewModel.isDrawing {
+                if viewModel.tool == tool {
                     RoundedRectangle(cornerRadius: 10)
                         .fill(Color.accentColor.opacity(0.2))
                 }
             }
-            .accessibilityAddTraits(viewModel.isDrawing ? .isSelected : [])
+            .accessibilityAddTraits(viewModel.tool == tool ? .isSelected : [])
     }
 
     private var colorMenu: some View {
@@ -60,6 +58,7 @@ struct PDFAnnotationBarView: View {
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .contentShape(.rect)
         }
+        .disabled(viewModel.tool == nil)
         .accessibilityLabel("Color")
         .accessibilityValue(viewModel.selectedColor.displayName)
     }

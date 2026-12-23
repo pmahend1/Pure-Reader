@@ -8,12 +8,14 @@ import UIKit
 
 final class PDFAnnotationViewModel: BaseViewModel {
     @Published private(set) var isAnnotating = false
-    @Published private(set) var isDrawing = false
+    @Published private(set) var tool: PDFAnnotationTool?
     @Published private(set) var isSaving = false
     @Published var selection: PDFSelection?
 
-    @Published private var markupColor = PDFAnnotationColor.yellow
-    @Published private var inkColor = PDFAnnotationColor.red
+    // Yellow suits a highlight but is hard to see as a line, so each tool remembers its own color.
+    @Published private var colors: [PDFAnnotationTool: PDFAnnotationColor] = [.highlight: .yellow,
+                                                                              .underline: .red,
+                                                                              .draw: .red]
 
     // One entry per user action; markup over a page break adds an annotation to each page.
     @Published private var appliedChanges = [[PDFPageAnnotation]]()
@@ -27,20 +29,13 @@ final class PDFAnnotationViewModel: BaseViewModel {
     private let annotationBuilder = PDFAnnotationBuilder()
     private let copyService: PDFCopyService
 
-    // Drawing and markup each remember their own colour: yellow suits a highlight but is hard to see as a line.
     var selectedColor: PDFAnnotationColor {
-        get { isDrawing ? inkColor : markupColor }
-        set {
-            if isDrawing {
-                inkColor = newValue
-            } else {
-                markupColor = newValue
-            }
-        }
+        get { colors[tool ?? .highlight] ?? .yellow }
+        set { colors[tool ?? .highlight] = newValue }
     }
 
-    var canMarkUpSelection: Bool {
-        isDrawing == false && selection != nil
+    var isDrawing: Bool {
+        tool == .draw
     }
 
     var canUndo: Bool {
@@ -56,9 +51,11 @@ final class PDFAnnotationViewModel: BaseViewModel {
     }
 
     var hint: String {
-        isDrawing
-            ? String(localized: "Draw with one finger. Scroll with two.")
-            : String(localized: "Select text to highlight or underline it.")
+        switch tool {
+        case .highlight, .underline: String(localized: "Drag one finger over text. Scroll with two.")
+        case .draw: String(localized: "Draw with one finger. Scroll with two.")
+        case nil: String(localized: "Tap a tool, then drag on the page.")
+        }
     }
 
     init(copyService: PDFCopyService = PDFCopyService()) {
@@ -69,15 +66,18 @@ final class PDFAnnotationViewModel: BaseViewModel {
         isAnnotating = true
     }
 
-    func toggleDrawing() {
-        isDrawing.toggle()
+    func toggleTool(_ tappedTool: PDFAnnotationTool) {
+        tool = tool == tappedTool ? nil : tappedTool
+        // Text selected before the tool was tapped is marked up right away.
+        if let selection {
+            markUp(selection)
+        }
         selection = nil
     }
 
-    func markUpSelection(as markup: PDFTextMarkup) {
-        guard canMarkUpSelection, let selection else { return }
-        apply(annotationBuilder.markupAnnotations(for: selection, markup: markup, color: selectedColor.uiColor))
-        self.selection = nil
+    func markUp(_ text: PDFSelection) {
+        guard let markup = tool?.textMarkup else { return }
+        apply(annotationBuilder.markupAnnotations(for: text, markup: markup, color: selectedColor.uiColor))
     }
 
     func addDrawing(_ path: UIBezierPath, on page: PDFPage) {
@@ -139,7 +139,7 @@ final class PDFAnnotationViewModel: BaseViewModel {
 
     private func stopAnnotating() {
         isAnnotating = false
-        isDrawing = false
+        tool = nil
         selection = nil
         appliedChanges = []
         undoneChanges = []

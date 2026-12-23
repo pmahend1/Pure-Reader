@@ -25,19 +25,46 @@ final class PDFAnnotationViewModelTests: XCTestCase {
         try? FileManager.default.removeItem(at: folder)
     }
 
-    func testMarkupNeedsASelection() {
-        XCTAssertFalse(viewModel.canMarkUpSelection)
+    func testTappingAToolTurnsItOnAndOff() {
+        let idleHint = viewModel.hint
 
-        viewModel.markUpSelection(as: .highlight)
+        viewModel.toggleTool(.underline)
+        XCTAssertEqual(viewModel.tool, .underline)
+        XCTAssertNotEqual(viewModel.hint, idleHint)
 
+        viewModel.toggleTool(.highlight)
+        XCTAssertEqual(viewModel.tool, .highlight)
+
+        viewModel.toggleTool(.highlight)
+        XCTAssertNil(viewModel.tool)
         XCTAssertFalse(viewModel.canUndo)
+    }
+
+    func testToolStaysOnToMarkUpSeveralTexts() throws {
+        let text = try AnnotationSamplePDF.selection(on: XCTUnwrap(document.page(at: 0)))
+        viewModel.toggleTool(.underline)
+
+        viewModel.markUp(text)
+        viewModel.markUp(text)
+
+        XCTAssertEqual(annotationCount, 2)
+        XCTAssertEqual(viewModel.tool, .underline)
+    }
+
+    func testTextIsNotMarkedUpWithoutAMarkupTool() throws {
+        let text = try AnnotationSamplePDF.selection(on: XCTUnwrap(document.page(at: 0)))
+
+        viewModel.markUp(text)
+        viewModel.toggleTool(.draw)
+        viewModel.markUp(text)
+
         XCTAssertEqual(annotationCount, 0)
     }
 
     func testMarkupAcrossPagesIsUndoneAndRedoneAsOneChange() throws {
         viewModel.selection = try AnnotationSamplePDF.selectionAcrossPages(of: document)
 
-        viewModel.markUpSelection(as: .highlight)
+        viewModel.toggleTool(.highlight)
         XCTAssertEqual(annotationCount, 2)
         XCTAssertNil(viewModel.selection)
 
@@ -69,16 +96,20 @@ final class PDFAnnotationViewModelTests: XCTestCase {
         XCTAssertFalse(viewModel.canRedo)
     }
 
-    func testDrawingAndMarkupRememberTheirOwnColors() {
+    func testEachToolRemembersItsOwnColor() {
+        viewModel.toggleTool(.highlight)
+        XCTAssertEqual(viewModel.selectedColor, .yellow)
         viewModel.selectedColor = .green
-        viewModel.toggleDrawing()
+
+        viewModel.toggleTool(.underline)
         XCTAssertEqual(viewModel.selectedColor, .red)
-
         viewModel.selectedColor = .blue
-        viewModel.toggleDrawing()
 
+        viewModel.toggleTool(.draw)
+        XCTAssertEqual(viewModel.selectedColor, .red)
+        viewModel.toggleTool(.highlight)
         XCTAssertEqual(viewModel.selectedColor, .green)
-        viewModel.toggleDrawing()
+        viewModel.toggleTool(.underline)
         XCTAssertEqual(viewModel.selectedColor, .blue)
     }
 
@@ -150,7 +181,7 @@ final class PDFAnnotationViewModelTests: XCTestCase {
 
     private func addStroke() throws {
         if viewModel.isDrawing == false {
-            viewModel.toggleDrawing()
+            viewModel.toggleTool(.draw)
         }
         viewModel.addDrawing(AnnotationSamplePDF.stroke, on: try XCTUnwrap(document.page(at: 0)))
     }

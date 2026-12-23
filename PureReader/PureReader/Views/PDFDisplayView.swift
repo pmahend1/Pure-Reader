@@ -37,9 +37,10 @@ struct PDFDisplayView: View {
                     PDFControlView(pdfDocument: viewModel.document,
                                    highlightedSelections: viewModel.highlightedSelections,
                                    focusedSelection: viewModel.focusedSelection,
-                                   isDrawing: annotationViewModel.isDrawing,
-                                   inkColor: annotationViewModel.selectedColor.uiColor,
+                                   annotationTool: annotationViewModel.tool,
+                                   annotationColor: annotationViewModel.selectedColor.uiColor,
                                    onStroke: annotationViewModel.addDrawing,
+                                   onTextMarked: annotationViewModel.markUp,
                                    selection: $annotationViewModel.selection,
                                    currentPageIndex: $viewModel.currentPageIndex)
                     if annotationViewModel.isAnnotating {

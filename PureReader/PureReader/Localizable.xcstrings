@@ -323,6 +323,17 @@
         }
       }
     },
+    "Drag one finger over text. Scroll with two." : {
+      "comment" : "Hint above the annotation tools.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrastra un dedo sobre el texto. Desplázate con dos."
+          }
+        }
+      }
+    },
     "Draw" : {
       "comment" : "Accessibility label of the freehand drawing tool.",
       "localizations" : {
@@ -438,7 +449,7 @@
       }
     },
     "Highlight" : {
-      "comment" : "Accessibility label of the button that highlights the selected text.",
+      "comment" : "Accessibility label of the highlighter tool.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -706,17 +717,6 @@
         }
       }
     },
-    "Select text to highlight or underline it." : {
-      "comment" : "Hint above the annotation tools.",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Selecciona texto para resaltarlo o subrayarlo."
-          }
-        }
-      }
-    },
     "Show as grid" : {
       "comment" : "Accessibility label of the Home layout button.",
       "localizations" : {
@@ -818,6 +818,17 @@
         }
       }
     },
+    "Tap a tool, then drag on the page." : {
+      "comment" : "Hint above the annotation tools.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca una herramienta y arrastra sobre la página."
+          }
+        }
+      }
+    },
     "The file may be damaged, or it isn't a PDF." : {
       "comment" : "Alert message when a file can't be read as a PDF.",
       "localizations" : {
@@ -871,7 +882,7 @@
       }
     },
     "Underline" : {
-      "comment" : "Accessibility label of the button that underlines the selected text.",
+      "comment" : "Accessibility label of the underlining tool.",
       "localizations" : {
         "es" : {
           "stringUnit" : {

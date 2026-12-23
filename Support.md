@@ -42,7 +42,7 @@ This page helps with any issues or questions you may have about Pure Reader. Ple
 
 1. Can I annotate or edit PDFs in Pure Reader?
 
-   - You can highlight, underline and draw. While reading a PDF, tap the Annotate button (the pen tip in a circle). Select text, then tap **Highlight** or **Underline**, or tap **Draw** and draw with your finger or Apple Pencil. While drawing, use two fingers to scroll.
+   - You can highlight, underline and draw. While reading a PDF, tap the Annotate button (the pen tip in a circle). Tap **Highlight** or **Underline** and drag one finger over the text, or tap **Draw** and draw with your finger or Apple Pencil. While a tool is on, use two fingers to scroll. Tap the tool again to turn it off.
    - Tap **Save a Copy** when you're done. The copy is saved in Pure Reader's folder with "(annotated)" added to its name, and shows on the Home screen. Your original PDF is never changed.
    - A copy of a password-protected PDF keeps the same password.
    - Annotations are standard PDF annotations, so other PDF apps can show them too.
