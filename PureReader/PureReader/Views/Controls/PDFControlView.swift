@@ -20,7 +20,7 @@ struct PDFControlView: UIViewRepresentable {
     var focusedSelection: PDFSelection?
     var annotationTool: PDFAnnotationTool?
     var annotationColor = UIColor.red
-    var onStroke: (UIBezierPath, PDFPage) -> Void = { _, _ in }
+    var onStroke: ([PDFPageStroke]) -> Void = { _ in }
     var onTextDragEnded: (PDFSelection?) -> Void = { _ in }
     @Binding var selection: PDFSelection?
     @Binding var currentPageIndex: Int

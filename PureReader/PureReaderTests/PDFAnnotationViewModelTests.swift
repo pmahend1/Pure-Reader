@@ -95,6 +95,31 @@ final class PDFAnnotationViewModelTests: XCTestCase {
         XCTAssertFalse(viewModel.canRedo)
     }
 
+    func testLineAcrossPagesIsUndoneAndRedoneAsOneChange() throws {
+        viewModel.toggleTool(.draw)
+
+        viewModel.addDrawing([try stroke(onPage: 0), try stroke(onPage: 1)])
+        XCTAssertEqual(annotationCount, 2)
+
+        viewModel.undo()
+        XCTAssertEqual(annotationCount, 0)
+        XCTAssertFalse(viewModel.canUndo)
+
+        viewModel.redo()
+        XCTAssertEqual(annotationCount, 2)
+    }
+
+    func testPagesTheLineMissedGetNoAnnotation() throws {
+        let missedPage = PDFPageStroke(page: try XCTUnwrap(document.page(at: 1)), paths: [])
+        viewModel.toggleTool(.draw)
+
+        viewModel.addDrawing([missedPage])
+        XCTAssertFalse(viewModel.canUndo)
+
+        viewModel.addDrawing([try stroke(onPage: 0), missedPage])
+        XCTAssertEqual(annotationCount, 1)
+    }
+
     func testNewChangeClearsRedo() throws {
         try addStroke()
         viewModel.undo()
@@ -131,7 +156,7 @@ final class PDFAnnotationViewModelTests: XCTestCase {
     }
 
     func testStrokesAreIgnoredWhenNotDrawing() throws {
-        viewModel.addDrawing(AnnotationSamplePDF.stroke, on: try XCTUnwrap(document.page(at: 0)))
+        viewModel.addDrawing([try stroke(onPage: 0)])
 
         XCTAssertEqual(annotationCount, 0)
     }
@@ -196,10 +221,14 @@ final class PDFAnnotationViewModelTests: XCTestCase {
         (0..<document.pageCount).reduce(0) { $0 + (document.page(at: $1)?.annotations.count ?? 0) }
     }
 
+    private func stroke(onPage index: Int) throws -> PDFPageStroke {
+        PDFPageStroke(page: try XCTUnwrap(document.page(at: index)), paths: [AnnotationSamplePDF.stroke])
+    }
+
     private func addStroke() throws {
         if viewModel.isDrawing == false {
             viewModel.toggleTool(.draw)
         }
-        viewModel.addDrawing(AnnotationSamplePDF.stroke, on: try XCTUnwrap(document.page(at: 0)))
+        viewModel.addDrawing([try stroke(onPage: 0)])
     }
 }

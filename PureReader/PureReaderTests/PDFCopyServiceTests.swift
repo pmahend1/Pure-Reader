@@ -31,7 +31,7 @@ final class PDFCopyServiceTests: XCTestCase {
         let builder = PDFAnnotationBuilder()
         let selection = try AnnotationSamplePDF.selection(on: page)
         builder.markupAnnotations(for: selection, markup: .highlight, color: .yellow).forEach { $0.addToPage() }
-        builder.inkAnnotation(for: AnnotationSamplePDF.stroke, on: page, color: .red).addToPage()
+        builder.inkAnnotation(for: PDFPageStroke(page: page, paths: [AnnotationSamplePDF.stroke]), color: .red).addToPage()
 
         let copyURL = try await service.saveAnnotatedCopy(of: document, originalName: "Report")
 

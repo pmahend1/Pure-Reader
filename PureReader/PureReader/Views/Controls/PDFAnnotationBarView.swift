@@ -26,6 +26,8 @@ struct PDFAnnotationBarView: View {
                     .disabled(viewModel.canRedo == false)
             }
             .frame(maxWidth: 480)
+            // Six names don't fit across an iPhone at the accessibility text sizes.
+            .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         }
         .padding(.vertical, 8)
         .padding(.horizontal)

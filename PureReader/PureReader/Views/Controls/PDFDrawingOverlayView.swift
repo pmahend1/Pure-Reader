@@ -10,12 +10,20 @@ import PencilKit
 final class PDFDrawingOverlayView: UIView {
     let page: PDFPage
     private(set) var canvas: PDFDrawingCanvasView?
+    private let previewLayer = CAShapeLayer()
+    private let previewPath = UIBezierPath()
 
     init(page: PDFPage) {
         self.page = page
         super.init(frame: .zero)
         // On iOS 27 an overlay that takes touches stops text selection, even outside markup mode.
         isUserInteractionEnabled = false
+        clipsToBounds = true
+        previewLayer.fillColor = nil
+        previewLayer.lineWidth = PDFAnnotationBuilder.inkLineWidth
+        previewLayer.lineCap = .round
+        previewLayer.lineJoin = .round
+        layer.addSublayer(previewLayer)
     }
 
     @available(*, unavailable)
@@ -39,5 +47,20 @@ final class PDFDrawingOverlayView: UIView {
         canvas?.removeFromSuperview()
         canvas = nil
         isUserInteractionEnabled = false
+    }
+
+    func extendPreview(to point: CGPoint, color: UIColor) {
+        if previewPath.isEmpty {
+            previewPath.move(to: point)
+        } else {
+            previewPath.addLine(to: point)
+        }
+        previewLayer.strokeColor = color.cgColor
+        previewLayer.path = previewPath.cgPath
+    }
+
+    func clearPreview() {
+        previewPath.removeAllPoints()
+        previewLayer.path = nil
     }
 }

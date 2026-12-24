@@ -35,21 +35,23 @@ struct PDFAnnotationBuilder {
         }
     }
 
-    // `path` is in page coordinates.
-    func inkAnnotation(for path: UIBezierPath, on page: PDFPage, color: UIColor) -> PDFPageAnnotation {
-        let bounds = path.bounds.insetBy(dx: -Self.inkLineWidth, dy: -Self.inkLineWidth)
+    func inkAnnotation(for stroke: PDFPageStroke, color: UIColor) -> PDFPageAnnotation {
+        let strokeBounds = stroke.paths.reduce(CGRect.null) { $0.union($1.bounds) }
+        let bounds = strokeBounds.insetBy(dx: -Self.inkLineWidth, dy: -Self.inkLineWidth)
         let annotation = PDFAnnotation(bounds: bounds, forType: .ink, withProperties: nil)
         let border = PDFBorder()
         border.lineWidth = Self.inkLineWidth
         annotation.border = border
         annotation.color = color
 
-        let annotationPath = UIBezierPath(cgPath: path.cgPath)
-        annotationPath.apply(CGAffineTransform(translationX: -bounds.minX, y: -bounds.minY))
-        annotationPath.lineCapStyle = .round
-        annotationPath.lineJoinStyle = .round
-        annotation.add(annotationPath)
-        return PDFPageAnnotation(page: page, annotation: annotation)
+        for path in stroke.paths {
+            let annotationPath = UIBezierPath(cgPath: path.cgPath)
+            annotationPath.apply(CGAffineTransform(translationX: -bounds.minX, y: -bounds.minY))
+            annotationPath.lineCapStyle = .round
+            annotationPath.lineJoinStyle = .round
+            annotation.add(annotationPath)
+        }
+        return PDFPageAnnotation(page: stroke.page, annotation: annotation)
     }
 
     /*

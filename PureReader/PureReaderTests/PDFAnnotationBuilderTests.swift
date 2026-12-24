@@ -65,8 +65,9 @@ final class PDFAnnotationBuilderTests: XCTestCase {
 
     func testInkKeepsItsPlaceOnThePage() throws {
         let path = AnnotationSamplePDF.stroke
+        let stroke = PDFPageStroke(page: try firstPage(), paths: [path])
 
-        let annotation = builder.inkAnnotation(for: path, on: try firstPage(), color: .blue).annotation
+        let annotation = builder.inkAnnotation(for: stroke, color: .blue).annotation
 
         XCTAssertEqual(annotation.type, "Ink")
         XCTAssertEqual(annotation.border?.lineWidth, PDFAnnotationBuilder.inkLineWidth)
@@ -75,25 +76,47 @@ final class PDFAnnotationBuilderTests: XCTestCase {
         XCTAssertEqual(inkBounds.offsetBy(dx: annotation.bounds.minX, dy: annotation.bounds.minY), path.bounds)
     }
 
-    func testStrokePathUsesConvertedPoints() {
-        let stroke = Self.makeStroke(through: [CGPoint(x: 10, y: 10), CGPoint(x: 60, y: 10), CGPoint(x: 110, y: 10)])
+    func testLineAcrossAPageBreakIsSplitBetweenThePages() throws {
+        let points = Self.points(from: CGPoint(x: 50, y: 60), to: CGPoint(x: 50, y: 140))
+        let upperPage = CGRect(x: 0, y: 0, width: 100, height: 95)
+        let lowerPage = CGRect(x: 0, y: 105, width: 100, height: 95)
 
-        let path = PDFDrawingOverlayProvider.path(through: stroke) { CGPoint(x: $0.x, y: 100 - $0.y) }
+        let upperPaths = PDFDrawingOverlayProvider.paths(through: points, inside: upperPage)
+        let lowerPaths = PDFDrawingOverlayProvider.paths(through: points, inside: lowerPage)
 
-        XCTAssertEqual(path.bounds.minY, 90, accuracy: 0.01)
-        XCTAssertEqual(path.bounds.height, 0, accuracy: 0.01)
-        XCTAssertGreaterThan(path.bounds.width, 60)
+        XCTAssertEqual(upperPaths.map(\.bounds), [CGRect(x: 50, y: 60, width: 0, height: 35)])
+        XCTAssertEqual(lowerPaths.map(\.bounds), [CGRect(x: 50, y: 104, width: 0, height: 36)])
+    }
+
+    func testLineThatLeavesThePageAndReturnsHasTwoPaths() throws {
+        let points = Self.points(from: CGPoint(x: 50, y: 80), to: CGPoint(x: 50, y: 120))
+            + Self.points(from: CGPoint(x: 70, y: 120), to: CGPoint(x: 70, y: 80))
+        let page = try firstPage()
+
+        let paths = PDFDrawingOverlayProvider.paths(through: points, inside: CGRect(x: 0, y: 0, width: 100, height: 100))
+        let annotation = builder.inkAnnotation(for: PDFPageStroke(page: page, paths: paths), color: .red).annotation
+
+        XCTAssertEqual(paths.count, 2)
+        XCTAssertEqual(annotation.paths?.count, 2)
+    }
+
+    func testLineOutsideThePageHasNoPaths() {
+        let points = Self.points(from: CGPoint(x: 50, y: 120), to: CGPoint(x: 50, y: 140))
+
+        let paths = PDFDrawingOverlayProvider.paths(through: points, inside: CGRect(x: 0, y: 0, width: 100, height: 100))
+
+        XCTAssertTrue(paths.isEmpty)
     }
 
     func testTapLeavesADot() throws {
         let stroke = Self.makeStroke(through: [CGPoint(x: 50, y: 50)])
         let page = try firstPage()
 
-        let path = PDFDrawingOverlayProvider.path(through: stroke) { $0 }
-        builder.inkAnnotation(for: path, on: page, color: .red).addToPage()
+        let paths = PDFDrawingOverlayProvider.paths(through: PDFDrawingOverlayProvider.points(along: stroke),
+                                                    inside: page.bounds(for: .cropBox))
+        builder.inkAnnotation(for: PDFPageStroke(page: page, paths: paths), color: .red).addToPage()
 
-        XCTAssertFalse(path.isEmpty)
-        XCTAssertEqual(path.bounds.origin, CGPoint(x: 50, y: 50))
+        XCTAssertEqual(paths.map(\.bounds.origin), [CGPoint(x: 50, y: 50)])
         let thumbnail = page.thumbnail(of: AnnotationSamplePDF.pageSize, for: .cropBox)
         let dotColor = try color(at: CGPoint(x: 50, y: AnnotationSamplePDF.pageSize.height - 50), in: thumbnail)
         XCTAssertGreaterThan(dotColor.red, 200)
@@ -112,6 +135,11 @@ final class PDFAnnotationBuilderTests: XCTestCase {
         context.translateBy(x: -point.x, y: point.y - image.size.height)
         context.draw(try XCTUnwrap(image.cgImage), in: CGRect(origin: .zero, size: image.size))
         return (pixel[0], pixel[1])
+    }
+
+    private static func points(from start: CGPoint, to end: CGPoint) -> [CGPoint] {
+        let step: CGFloat = end.y > start.y ? 1 : -1
+        return stride(from: start.y, through: end.y, by: step).map { CGPoint(x: start.x, y: $0) }
     }
 
     private static func makeStroke(through locations: [CGPoint]) -> PKStroke {

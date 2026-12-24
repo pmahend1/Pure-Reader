@@ -18,7 +18,7 @@ final class PDFAnnotationViewModel: BaseViewModel {
                                                                               .underline: .red,
                                                                               .draw: .red]
 
-    // One entry per user action; markup over a page break adds an annotation to each page.
+    // One entry per user action; a mark over a page break adds an annotation to each page.
     @Published private var appliedChanges = [[PDFPageAnnotation]]()
     @Published private var undoneChanges = [[PDFPageAnnotation]]()
 
@@ -88,9 +88,12 @@ final class PDFAnnotationViewModel: BaseViewModel {
         }
     }
 
-    func addDrawing(_ path: UIBezierPath, on page: PDFPage) {
+    // `strokes` are the parts of one drawn line. Pages it didn't touch have no paths.
+    func addDrawing(_ strokes: [PDFPageStroke]) {
         guard isDrawing else { return }
-        apply([annotationBuilder.inkAnnotation(for: path, on: page, color: selectedColor.uiColor)])
+        apply(strokes
+            .filter { $0.paths.isEmpty == false }
+            .map { annotationBuilder.inkAnnotation(for: $0, color: selectedColor.uiColor) })
     }
 
     func undo() {
