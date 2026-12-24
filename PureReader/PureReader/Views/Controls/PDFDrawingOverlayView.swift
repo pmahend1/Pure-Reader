@@ -9,6 +9,7 @@ import PencilKit
 // PDFView asks for overlays only when it lays out a page, so this empty view waits there until a canvas is needed.
 final class PDFDrawingOverlayView: UIView {
     let page: PDFPage
+    var onLayout: ((PDFDrawingOverlayView) -> Void)?
     private(set) var canvas: PDFDrawingCanvasView?
     private let previewLayer = CAShapeLayer()
     private let previewPath = UIBezierPath()
@@ -29,6 +30,11 @@ final class PDFDrawingOverlayView: UIView {
     @available(*, unavailable)
     required init?(coder _: NSCoder) {
         fatalError("init(coder:) has not been implemented")
+    }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        onLayout?(self)
     }
 
     func showCanvas(tool: PKTool, delegate: PKCanvasViewDelegate) {

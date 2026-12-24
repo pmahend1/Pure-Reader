@@ -43,11 +43,19 @@ This page helps with any issues or questions you may have about Pure Reader. Ple
 1. Can I annotate or edit PDFs in Pure Reader?
 
    - You can highlight, underline and draw. While reading a PDF, tap the Annotate button (the pen tip in a circle). Tap **Highlight** or **Underline** and drag one finger over the text, or tap **Draw** and draw with your finger or Apple Pencil. While a tool is on, use two fingers to scroll. Tap the tool again to turn it off.
-   - Tap **Save a Copy** when you're done. The copy is saved in Pure Reader's folder with "(annotated)" added to its name, and shows on the Home screen. Your original PDF is never changed.
+   - Tap **Save a Copy** when you're done. The copy is saved in Pure Reader's folder with "_annotated" added to its name, and shows on the Home screen. Your original PDF is never changed.
    - A copy of a password-protected PDF keeps the same password.
    - Annotations are standard PDF annotations, so other PDF apps can show them too.
    - If you don't see the Annotate button, the PDF's author doesn't allow annotations.
-   - Signing PDFs and editing their existing text aren't supported.
+   - Editing a PDF's existing text isn't supported.
+
+1. How do I sign a PDF?
+
+   - While reading a PDF, tap the Annotate button, then **Sign**. The first time, draw your signature with your finger or Apple Pencil and tap **Done**.
+   - Tap the page where you want to sign. Drag the signature to move it, or drag a corner to resize it. Tap elsewhere when you're done, and tap again to add another.
+   - Tap **Save a Copy**. The copy has "_signed" added to its name, and your original PDF is never changed.
+   - Your signature is kept on your device for next time. To change or remove it, tap **Sign**, then **Options**.
+   - This adds a picture of your signature. It isn't a certificate-based digital signature, and other PDF editors can still move or delete it.
 
 1. I'm having trouble viewing a PDF. What should I do?
 

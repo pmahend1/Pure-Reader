@@ -19,6 +19,10 @@
 		6E9A30032D00000000000034 /* PDFAnnotationTool.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30032D00000000000033 /* PDFAnnotationTool.swift */; };
 		6E9A30032D00000000000006 /* PDFPageAnnotation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30032D00000000000005 /* PDFPageAnnotation.swift */; };
 		6E9A30032D0000000000003C /* PDFPageStroke.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30032D0000000000003B /* PDFPageStroke.swift */; };
+		6E9A30042D00000000000002 /* PDFCopyKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30042D00000000000001 /* PDFCopyKind.swift */; };
+		6E9A30042D00000000000004 /* PDFSignatureAnnotation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30042D00000000000003 /* PDFSignatureAnnotation.swift */; };
+		6E9A30042D00000000000006 /* PDFAnnotationChange.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30042D00000000000005 /* PDFAnnotationChange.swift */; };
+		6E9A30042D00000000000008 /* PDFSignatureDrag.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30042D00000000000007 /* PDFSignatureDrag.swift */; };
 		6E9A30012D0000000000000E /* PDFTextChunker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30012D0000000000000D /* PDFTextChunker.swift */; };
 		6E9A30012D00000000000010 /* PDFSummaryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30012D0000000000000F /* PDFSummaryService.swift */; };
 		6E9A30022D00000000000006 /* PDFPageTextService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30022D00000000000005 /* PDFPageTextService.swift */; };
@@ -26,6 +30,9 @@
 		6E9A30032D00000000000008 /* PDFAnnotationBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30032D00000000000007 /* PDFAnnotationBuilder.swift */; };
 		6E9A30032D00000000000036 /* PDFTextDragSelector.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30032D00000000000035 /* PDFTextDragSelector.swift */; };
 		6E9A30032D0000000000000A /* PDFCopyService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30032D00000000000009 /* PDFCopyService.swift */; };
+		6E9A30042D0000000000000A /* PDFSignatureLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30042D00000000000009 /* PDFSignatureLayout.swift */; };
+		6E9A30042D0000000000000C /* SignatureImageRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30042D0000000000000B /* SignatureImageRenderer.swift */; };
+		6E9A30042D0000000000000E /* SignatureStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30042D0000000000000D /* SignatureStore.swift */; };
 		6E9A30012D00000000000012 /* PDFSummaryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30012D00000000000011 /* PDFSummaryViewModel.swift */; };
 		6E9A30032D0000000000000C /* PDFAnnotationViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30032D0000000000000B /* PDFAnnotationViewModel.swift */; };
 		6E9A30012D00000000000014 /* PDFSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30012D00000000000013 /* PDFSummaryView.swift */; };
@@ -35,6 +42,11 @@
 		6E9A30032D00000000000012 /* PDFAnnotationBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30032D00000000000011 /* PDFAnnotationBarView.swift */; };
 		6E9A30032D00000000000038 /* PDFTextMarkupGesture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30032D00000000000037 /* PDFTextMarkupGesture.swift */; };
 		6E9A30032D0000000000003E /* PDFStrokeTouchTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30032D0000000000003D /* PDFStrokeTouchTracker.swift */; };
+		6E9A30042D00000000000010 /* PDFSignatureFrameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30042D0000000000000F /* PDFSignatureFrameView.swift */; };
+		6E9A30042D00000000000012 /* PDFSignatureGesture.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30042D00000000000011 /* PDFSignatureGesture.swift */; };
+		6E9A30042D00000000000014 /* SignaturePadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30042D00000000000013 /* SignaturePadView.swift */; };
+		6E9A30042D00000000000016 /* SignaturePadCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30042D00000000000015 /* SignaturePadCoordinator.swift */; };
+		6E9A30042D00000000000018 /* SignatureSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30042D00000000000017 /* SignatureSheetView.swift */; };
 		6E9A30012D00000000000016 /* PDFTextChunkerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30012D00000000000015 /* PDFTextChunkerTests.swift */; };
 		6E9A30022D0000000000000C /* ScannedPDFBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30022D0000000000000B /* ScannedPDFBuilder.swift */; };
 		6E9A30022D0000000000000A /* PDFPageTextServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30022D00000000000009 /* PDFPageTextServiceTests.swift */; };
@@ -44,6 +56,12 @@
 		6E9A30032D00000000000018 /* PDFAnnotationViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30032D00000000000017 /* PDFAnnotationViewModelTests.swift */; };
 		6E9A30032D0000000000003A /* PDFTextDragSelectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30032D00000000000039 /* PDFTextDragSelectorTests.swift */; };
 		6E9A30032D0000000000001A /* PDFCopyServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30032D00000000000019 /* PDFCopyServiceTests.swift */; };
+		6E9A30042D0000000000001A /* PDFSignatureLayoutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30042D00000000000019 /* PDFSignatureLayoutTests.swift */; };
+		6E9A30042D0000000000001C /* PDFSignatureAnnotationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30042D0000000000001B /* PDFSignatureAnnotationTests.swift */; };
+		6E9A30042D0000000000001E /* SignatureStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30042D0000000000001D /* SignatureStoreTests.swift */; };
+		6E9A30042D00000000000020 /* SignatureSample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30042D0000000000001F /* SignatureSample.swift */; };
+		6E9A30042D00000000000022 /* PixelReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30042D00000000000021 /* PixelReader.swift */; };
+		6E9A30042D00000000000024 /* PixelColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E9A30042D00000000000023 /* PixelColor.swift */; };
 		6E8B20012D00000000000012 /* PDFViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E8B20012D00000000000011 /* PDFViewModelTests.swift */; };
 		6E8B20012D00000000000010 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 6E8B20012D0000000000000F /* InfoPlist.xcstrings */; };
 		6E8B20012D0000000000000E /* PDFSearchServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E8B20012D0000000000000D /* PDFSearchServiceTests.swift */; };
@@ -114,6 +132,10 @@
 		6E9A30032D00000000000033 /* PDFAnnotationTool.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFAnnotationTool.swift; sourceTree = "<group>"; };
 		6E9A30032D00000000000005 /* PDFPageAnnotation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFPageAnnotation.swift; sourceTree = "<group>"; };
 		6E9A30032D0000000000003B /* PDFPageStroke.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFPageStroke.swift; sourceTree = "<group>"; };
+		6E9A30042D00000000000001 /* PDFCopyKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFCopyKind.swift; sourceTree = "<group>"; };
+		6E9A30042D00000000000003 /* PDFSignatureAnnotation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFSignatureAnnotation.swift; sourceTree = "<group>"; };
+		6E9A30042D00000000000005 /* PDFAnnotationChange.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFAnnotationChange.swift; sourceTree = "<group>"; };
+		6E9A30042D00000000000007 /* PDFSignatureDrag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFSignatureDrag.swift; sourceTree = "<group>"; };
 		6E9A30012D0000000000000D /* PDFTextChunker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFTextChunker.swift; sourceTree = "<group>"; };
 		6E9A30012D0000000000000F /* PDFSummaryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFSummaryService.swift; sourceTree = "<group>"; };
 		6E9A30022D00000000000005 /* PDFPageTextService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFPageTextService.swift; sourceTree = "<group>"; };
@@ -121,6 +143,9 @@
 		6E9A30032D00000000000007 /* PDFAnnotationBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFAnnotationBuilder.swift; sourceTree = "<group>"; };
 		6E9A30032D00000000000035 /* PDFTextDragSelector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFTextDragSelector.swift; sourceTree = "<group>"; };
 		6E9A30032D00000000000009 /* PDFCopyService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFCopyService.swift; sourceTree = "<group>"; };
+		6E9A30042D00000000000009 /* PDFSignatureLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFSignatureLayout.swift; sourceTree = "<group>"; };
+		6E9A30042D0000000000000B /* SignatureImageRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignatureImageRenderer.swift; sourceTree = "<group>"; };
+		6E9A30042D0000000000000D /* SignatureStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignatureStore.swift; sourceTree = "<group>"; };
 		6E9A30012D00000000000011 /* PDFSummaryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFSummaryViewModel.swift; sourceTree = "<group>"; };
 		6E9A30032D0000000000000B /* PDFAnnotationViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFAnnotationViewModel.swift; sourceTree = "<group>"; };
 		6E9A30012D00000000000013 /* PDFSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFSummaryView.swift; sourceTree = "<group>"; };
@@ -130,6 +155,11 @@
 		6E9A30032D00000000000011 /* PDFAnnotationBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFAnnotationBarView.swift; sourceTree = "<group>"; };
 		6E9A30032D00000000000037 /* PDFTextMarkupGesture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFTextMarkupGesture.swift; sourceTree = "<group>"; };
 		6E9A30032D0000000000003D /* PDFStrokeTouchTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFStrokeTouchTracker.swift; sourceTree = "<group>"; };
+		6E9A30042D0000000000000F /* PDFSignatureFrameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFSignatureFrameView.swift; sourceTree = "<group>"; };
+		6E9A30042D00000000000011 /* PDFSignatureGesture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFSignatureGesture.swift; sourceTree = "<group>"; };
+		6E9A30042D00000000000013 /* SignaturePadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignaturePadView.swift; sourceTree = "<group>"; };
+		6E9A30042D00000000000015 /* SignaturePadCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignaturePadCoordinator.swift; sourceTree = "<group>"; };
+		6E9A30042D00000000000017 /* SignatureSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignatureSheetView.swift; sourceTree = "<group>"; };
 		6E9A30012D00000000000015 /* PDFTextChunkerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFTextChunkerTests.swift; sourceTree = "<group>"; };
 		6E9A30022D0000000000000B /* ScannedPDFBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScannedPDFBuilder.swift; sourceTree = "<group>"; };
 		6E9A30022D00000000000009 /* PDFPageTextServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFPageTextServiceTests.swift; sourceTree = "<group>"; };
@@ -139,6 +169,12 @@
 		6E9A30032D00000000000017 /* PDFAnnotationViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFAnnotationViewModelTests.swift; sourceTree = "<group>"; };
 		6E9A30032D00000000000039 /* PDFTextDragSelectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFTextDragSelectorTests.swift; sourceTree = "<group>"; };
 		6E9A30032D00000000000019 /* PDFCopyServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFCopyServiceTests.swift; sourceTree = "<group>"; };
+		6E9A30042D00000000000019 /* PDFSignatureLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFSignatureLayoutTests.swift; sourceTree = "<group>"; };
+		6E9A30042D0000000000001B /* PDFSignatureAnnotationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFSignatureAnnotationTests.swift; sourceTree = "<group>"; };
+		6E9A30042D0000000000001D /* SignatureStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignatureStoreTests.swift; sourceTree = "<group>"; };
+		6E9A30042D0000000000001F /* SignatureSample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignatureSample.swift; sourceTree = "<group>"; };
+		6E9A30042D00000000000021 /* PixelReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PixelReader.swift; sourceTree = "<group>"; };
+		6E9A30042D00000000000023 /* PixelColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PixelColor.swift; sourceTree = "<group>"; };
 		6E8B20012D00000000000011 /* PDFViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFViewModelTests.swift; sourceTree = "<group>"; };
 		6E8B20012D0000000000000F /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		6E8B20012D0000000000000D /* PDFSearchServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFSearchServiceTests.swift; sourceTree = "<group>"; };
@@ -221,6 +257,9 @@
 				6E9A30032D00000000000007 /* PDFAnnotationBuilder.swift */,
 				6E9A30032D00000000000035 /* PDFTextDragSelector.swift */,
 				6E9A30032D00000000000009 /* PDFCopyService.swift */,
+				6E9A30042D00000000000009 /* PDFSignatureLayout.swift */,
+				6E9A30042D0000000000000B /* SignatureImageRenderer.swift */,
+				6E9A30042D0000000000000D /* SignatureStore.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -289,6 +328,12 @@
 				6E9A30032D00000000000017 /* PDFAnnotationViewModelTests.swift */,
 				6E9A30032D00000000000039 /* PDFTextDragSelectorTests.swift */,
 				6E9A30032D00000000000019 /* PDFCopyServiceTests.swift */,
+				6E9A30042D00000000000019 /* PDFSignatureLayoutTests.swift */,
+				6E9A30042D0000000000001B /* PDFSignatureAnnotationTests.swift */,
+				6E9A30042D0000000000001D /* SignatureStoreTests.swift */,
+				6E9A30042D0000000000001F /* SignatureSample.swift */,
+				6E9A30042D00000000000021 /* PixelReader.swift */,
+				6E9A30042D00000000000023 /* PixelColor.swift */,
 			);
 			path = PureReaderTests;
 			sourceTree = "<group>";
@@ -347,6 +392,10 @@
 				6E9A30032D00000000000033 /* PDFAnnotationTool.swift */,
 				6E9A30032D00000000000005 /* PDFPageAnnotation.swift */,
 				6E9A30032D0000000000003B /* PDFPageStroke.swift */,
+				6E9A30042D00000000000001 /* PDFCopyKind.swift */,
+				6E9A30042D00000000000003 /* PDFSignatureAnnotation.swift */,
+				6E9A30042D00000000000005 /* PDFAnnotationChange.swift */,
+				6E9A30042D00000000000007 /* PDFSignatureDrag.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -369,6 +418,11 @@
 				6E9A30032D00000000000011 /* PDFAnnotationBarView.swift */,
 				6E9A30032D00000000000037 /* PDFTextMarkupGesture.swift */,
 				6E9A30032D0000000000003D /* PDFStrokeTouchTracker.swift */,
+				6E9A30042D0000000000000F /* PDFSignatureFrameView.swift */,
+				6E9A30042D00000000000011 /* PDFSignatureGesture.swift */,
+				6E9A30042D00000000000013 /* SignaturePadView.swift */,
+				6E9A30042D00000000000015 /* SignaturePadCoordinator.swift */,
+				6E9A30042D00000000000017 /* SignatureSheetView.swift */,
 			);
 			path = Controls;
 			sourceTree = "<group>";
@@ -549,6 +603,10 @@
 				6E9A30032D00000000000034 /* PDFAnnotationTool.swift in Sources */,
 				6E9A30032D00000000000006 /* PDFPageAnnotation.swift in Sources */,
 				6E9A30032D0000000000003C /* PDFPageStroke.swift in Sources */,
+				6E9A30042D00000000000002 /* PDFCopyKind.swift in Sources */,
+				6E9A30042D00000000000004 /* PDFSignatureAnnotation.swift in Sources */,
+				6E9A30042D00000000000006 /* PDFAnnotationChange.swift in Sources */,
+				6E9A30042D00000000000008 /* PDFSignatureDrag.swift in Sources */,
 				6E9A30012D0000000000000E /* PDFTextChunker.swift in Sources */,
 				6E9A30012D00000000000010 /* PDFSummaryService.swift in Sources */,
 				6E9A30022D00000000000006 /* PDFPageTextService.swift in Sources */,
@@ -556,6 +614,9 @@
 				6E9A30032D00000000000008 /* PDFAnnotationBuilder.swift in Sources */,
 				6E9A30032D00000000000036 /* PDFTextDragSelector.swift in Sources */,
 				6E9A30032D0000000000000A /* PDFCopyService.swift in Sources */,
+				6E9A30042D0000000000000A /* PDFSignatureLayout.swift in Sources */,
+				6E9A30042D0000000000000C /* SignatureImageRenderer.swift in Sources */,
+				6E9A30042D0000000000000E /* SignatureStore.swift in Sources */,
 				6E9A30012D00000000000012 /* PDFSummaryViewModel.swift in Sources */,
 				6E9A30032D0000000000000C /* PDFAnnotationViewModel.swift in Sources */,
 				6E9A30012D00000000000014 /* PDFSummaryView.swift in Sources */,
@@ -565,6 +626,11 @@
 				6E9A30032D00000000000012 /* PDFAnnotationBarView.swift in Sources */,
 				6E9A30032D00000000000038 /* PDFTextMarkupGesture.swift in Sources */,
 				6E9A30032D0000000000003E /* PDFStrokeTouchTracker.swift in Sources */,
+				6E9A30042D00000000000010 /* PDFSignatureFrameView.swift in Sources */,
+				6E9A30042D00000000000012 /* PDFSignatureGesture.swift in Sources */,
+				6E9A30042D00000000000014 /* SignaturePadView.swift in Sources */,
+				6E9A30042D00000000000016 /* SignaturePadCoordinator.swift in Sources */,
+				6E9A30042D00000000000018 /* SignatureSheetView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -585,6 +651,12 @@
 				6E9A30032D00000000000018 /* PDFAnnotationViewModelTests.swift in Sources */,
 				6E9A30032D0000000000003A /* PDFTextDragSelectorTests.swift in Sources */,
 				6E9A30032D0000000000001A /* PDFCopyServiceTests.swift in Sources */,
+				6E9A30042D0000000000001A /* PDFSignatureLayoutTests.swift in Sources */,
+				6E9A30042D0000000000001C /* PDFSignatureAnnotationTests.swift in Sources */,
+				6E9A30042D0000000000001E /* SignatureStoreTests.swift in Sources */,
+				6E9A30042D00000000000020 /* SignatureSample.swift in Sources */,
+				6E9A30042D00000000000022 /* PixelReader.swift in Sources */,
+				6E9A30042D00000000000024 /* PixelColor.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

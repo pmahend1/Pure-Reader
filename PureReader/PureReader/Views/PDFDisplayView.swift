@@ -41,6 +41,9 @@ struct PDFDisplayView: View {
                                    annotationColor: annotationViewModel.selectedColor.uiColor,
                                    onStroke: annotationViewModel.addDrawing,
                                    onTextDragEnded: annotationViewModel.finishTextDrag,
+                                   selectedSignature: annotationViewModel.selectedSignature,
+                                   onSignatureTap: annotationViewModel.tapToSign,
+                                   onSignatureAdjusted: annotationViewModel.adjustSelectedSignature,
                                    selection: $annotationViewModel.selection,
                                    currentPageIndex: $viewModel.currentPageIndex)
                     if annotationViewModel.isAnnotating {
@@ -100,6 +103,9 @@ struct PDFDisplayView: View {
             }
             .sheet(isPresented: $summaryViewModel.isSheetPresented) {
                 PDFSummaryView(viewModel: summaryViewModel)
+            }
+            .sheet(isPresented: $annotationViewModel.isSignatureSheetPresented) {
+                SignatureSheetView(onDone: annotationViewModel.finishSignature)
             }
             .alert("Couldn't export the pages", isPresented: $viewModel.isExportFailed) {}
             .alert("Saved a copy", isPresented: $annotationViewModel.isSavedAlertPresented) {} message: {

@@ -22,6 +22,9 @@ struct PDFControlView: UIViewRepresentable {
     var annotationColor = UIColor.red
     var onStroke: ([PDFPageStroke]) -> Void = { _ in }
     var onTextDragEnded: (PDFSelection?) -> Void = { _ in }
+    var selectedSignature: PDFPageAnnotation?
+    var onSignatureTap: (CGPoint, PDFPage) -> Void = { _, _ in }
+    var onSignatureAdjusted: (CGRect, CGRect) -> Void = { _, _ in }
     @Binding var selection: PDFSelection?
     @Binding var currentPageIndex: Int
 
@@ -35,6 +38,8 @@ struct PDFControlView: UIViewRepresentable {
         // PDFView ignores a provider that's set after the document.
         pdfView.pageOverlayViewProvider = context.coordinator.drawingOverlayProvider
         context.coordinator.textMarkupGesture.attach(to: pdfView)
+        context.coordinator.signatureGesture.attach(to: pdfView,
+                                                    overlayProvider: context.coordinator.drawingOverlayProvider)
         context.coordinator.observePageChanges(of: pdfView)
         context.coordinator.observeSelectionChanges(of: pdfView)
         return pdfView
@@ -46,6 +51,8 @@ struct PDFControlView: UIViewRepresentable {
         coordinator.selection = $selection
         coordinator.drawingOverlayProvider.onStroke = onStroke
         coordinator.textMarkupGesture.onDragEnded = onTextDragEnded
+        coordinator.signatureGesture.onTap = onSignatureTap
+        coordinator.signatureGesture.onAdjusted = onSignatureAdjusted
 
         // Assigning a document resets PDFView to page 1, so only do it when it really changed.
         let documentChanged = coordinator.displayedDocument !== pdfDocument
@@ -55,6 +62,7 @@ struct PDFControlView: UIViewRepresentable {
         }
 
         coordinator.setAnnotationTool(annotationTool, color: annotationColor, in: pdfView)
+        coordinator.signatureGesture.showFrame(around: selectedSignature)
         coordinator.clearSelectionIfNeeded(in: pdfView)
 
         let highlightsChanged = highlightedSelections.elementsEqual(coordinator.appliedHighlights, by: ===) == false

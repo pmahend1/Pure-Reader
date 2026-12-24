@@ -20,6 +20,7 @@ final class PDFControlCoordinator {
     var selection: Binding<PDFSelection?>?
     let drawingOverlayProvider = PDFDrawingOverlayProvider()
     let textMarkupGesture = PDFTextMarkupGesture()
+    let signatureGesture = PDFSignatureGesture()
     private var annotationTool: PDFAnnotationTool?
     private var hasReportedSelection = false
     private var observers = [NSObjectProtocol]()
@@ -37,9 +38,11 @@ final class PDFControlCoordinator {
         annotationTool = tool
         textMarkupGesture.isEnabled = tool?.textMarkup != nil
         drawingOverlayProvider.isDrawing = tool == .draw
+        signatureGesture.isEnabled = tool == .sign
         pdfView.isInMarkupMode = tool != nil
-        // One finger uses the tool, so scrolling takes two.
-        Self.scrollView(in: pdfView)?.panGestureRecognizer.minimumNumberOfTouches = tool == nil ? 1 : 2
+        // One finger marks up or draws, so scrolling takes two. Signing only needs it on the selected signature.
+        let usesOneFinger = tool != nil && tool != .sign
+        Self.scrollView(in: pdfView)?.panGestureRecognizer.minimumNumberOfTouches = usesOneFinger ? 2 : 1
     }
 
     // The view model clears its selection once it's marked up; a selection it hasn't been told about yet is left alone.

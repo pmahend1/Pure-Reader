@@ -4,6 +4,7 @@
 //
 
 import PDFKit
+import PencilKit
 import UIKit
 import XCTest
 @testable import PureReader
@@ -11,13 +12,15 @@ import XCTest
 final class PDFAnnotationViewModelTests: XCTestCase {
     private var folder: URL!
     private var document: PDFDocument!
+    private var signatureStore: SignatureStore!
     private var viewModel: PDFAnnotationViewModel!
 
     override func setUpWithError() throws {
         folder = FileManager.default.temporaryDirectory.appending(path: "PDFAnnotationViewModelTests-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         document = try AnnotationSamplePDF.makeDocument()
-        viewModel = PDFAnnotationViewModel(copyService: PDFCopyService(folder: folder))
+        signatureStore = SignatureStore(folder: folder.appending(path: "Signature"))
+        viewModel = PDFAnnotationViewModel(copyService: PDFCopyService(folder: folder), signatureStore: signatureStore)
         viewModel.startAnnotating()
     }
 
@@ -189,8 +192,8 @@ final class PDFAnnotationViewModelTests: XCTestCase {
 
         let copy = await viewModel.saveCopy(of: document, originalName: "Report")
 
-        XCTAssertEqual(copy?.displayName, "Report (annotated)")
-        XCTAssertEqual(viewModel.savedCopyName, "Report (annotated)")
+        XCTAssertEqual(copy?.displayName, "Report_annotated")
+        XCTAssertEqual(viewModel.savedCopyName, "Report_annotated")
         XCTAssertTrue(viewModel.isSavedAlertPresented)
         XCTAssertFalse(viewModel.isAnnotating)
         XCTAssertFalse(viewModel.isSaving)
@@ -215,6 +218,144 @@ final class PDFAnnotationViewModelTests: XCTestCase {
 
         XCTAssertNil(copy)
         XCTAssertEqual(try FileManager.default.contentsOfDirectory(atPath: folder.path(percentEncoded: false)), [])
+    }
+
+    func testFirstTapOnSignAsksForASignatureThenTurnsTheToolOn() {
+        viewModel.toggleTool(.sign)
+        XCTAssertTrue(viewModel.isSignatureSheetPresented)
+        XCTAssertNil(viewModel.tool)
+
+        viewModel.finishSignature(SignatureSample.drawing)
+        XCTAssertFalse(viewModel.isSignatureSheetPresented)
+        XCTAssertEqual(viewModel.tool, .sign)
+        XCTAssertNotNil(signatureStore.load())
+    }
+
+    func testSavedSignatureIsUsedWithoutAsking() throws {
+        try signatureStore.save(SignatureSample.image)
+
+        viewModel.toggleTool(.sign)
+
+        XCTAssertFalse(viewModel.isSignatureSheetPresented)
+        XCTAssertEqual(viewModel.tool, .sign)
+    }
+
+    func testEmptyDrawingIsNotASignature() {
+        viewModel.toggleTool(.sign)
+
+        viewModel.finishSignature(PKDrawing())
+
+        XCTAssertNil(viewModel.tool)
+        XCTAssertNil(signatureStore.load())
+    }
+
+    func testTapBesideTheSelectedSignatureOnlyDeselectsIt() throws {
+        let page = try startSigning()
+
+        viewModel.tapToSign(at: CGPoint(x: 100, y: 100), on: page)
+        XCTAssertNotNil(viewModel.selectedSignature)
+        let selectedHint = viewModel.hint
+
+        viewModel.tapToSign(at: CGPoint(x: 200, y: 400), on: page)
+        XCTAssertNil(viewModel.selectedSignature)
+        XCTAssertNotEqual(viewModel.hint, selectedHint)
+        XCTAssertEqual(annotationCount, 1)
+
+        viewModel.tapToSign(at: CGPoint(x: 200, y: 400), on: page)
+        XCTAssertEqual(annotationCount, 2)
+    }
+
+    func testTapOnAPlacedSignatureSelectsItAgain() throws {
+        let page = try startSigning()
+        viewModel.tapToSign(at: CGPoint(x: 100, y: 100), on: page)
+        let signature = try XCTUnwrap(viewModel.selectedSignature?.annotation)
+        viewModel.tapToSign(at: CGPoint(x: 200, y: 400), on: page)
+
+        viewModel.tapToSign(at: CGPoint(x: 100, y: 100), on: page)
+
+        XCTAssertIdentical(viewModel.selectedSignature?.annotation, signature)
+        XCTAssertEqual(annotationCount, 1)
+    }
+
+    func testTapsDoNothingWithoutTheSignTool() throws {
+        let page = try startSigning()
+        viewModel.toggleTool(.sign)
+
+        viewModel.tapToSign(at: CGPoint(x: 100, y: 100), on: page)
+
+        XCTAssertEqual(annotationCount, 0)
+    }
+
+    func testMovingASignatureIsItsOwnUndoStep() throws {
+        let page = try startSigning()
+        viewModel.tapToSign(at: CGPoint(x: 100, y: 100), on: page)
+        let signature = try XCTUnwrap(viewModel.selectedSignature?.annotation)
+        let oldBounds = signature.bounds
+        let newBounds = oldBounds.offsetBy(dx: 50, dy: 60)
+
+        viewModel.adjustSelectedSignature(from: oldBounds, to: oldBounds)
+        viewModel.adjustSelectedSignature(from: oldBounds, to: newBounds)
+        XCTAssertEqual(signature.bounds, newBounds)
+
+        viewModel.undo()
+        XCTAssertEqual(signature.bounds, oldBounds)
+        XCTAssertNotNil(viewModel.selectedSignature)
+
+        viewModel.redo()
+        XCTAssertEqual(signature.bounds, newBounds)
+
+        viewModel.undo()
+        viewModel.undo()
+        XCTAssertEqual(annotationCount, 0)
+        XCTAssertNil(viewModel.selectedSignature)
+        XCTAssertFalse(viewModel.canUndo)
+    }
+
+    func testDeletingTheSignatureKeepsTheOnesOnThePage() throws {
+        let page = try startSigning()
+        viewModel.tapToSign(at: CGPoint(x: 100, y: 100), on: page)
+
+        viewModel.deleteSignature()
+
+        XCTAssertNil(viewModel.tool)
+        XCTAssertNil(viewModel.selectedSignature)
+        XCTAssertNil(signatureStore.load())
+        XCTAssertEqual(annotationCount, 1)
+        viewModel.toggleTool(.sign)
+        XCTAssertTrue(viewModel.isSignatureSheetPresented)
+    }
+
+    func testReplacingTheSignatureKeepsTheToolOn() throws {
+        _ = try startSigning()
+        let oldData = signatureStore.load()?.pngData()
+
+        viewModel.replaceSignature()
+        XCTAssertTrue(viewModel.isSignatureSheetPresented)
+        viewModel.finishSignature(SignatureSample.drawing)
+
+        XCTAssertEqual(viewModel.tool, .sign)
+        XCTAssertNotEqual(signatureStore.load()?.pngData(), oldData)
+    }
+
+    func testSignedCopyIsNamedSignedAndItsSignatureIsFixed() async throws {
+        let page = try startSigning()
+        viewModel.tapToSign(at: CGPoint(x: 100, y: 100), on: page)
+        try addStroke()
+
+        let copy = await viewModel.saveCopy(of: document, originalName: "Report")
+        XCTAssertEqual(copy?.displayName, "Report_signed")
+        XCTAssertNil(viewModel.selectedSignature)
+
+        viewModel.startAnnotating()
+        viewModel.toggleTool(.sign)
+        viewModel.tapToSign(at: CGPoint(x: 100, y: 100), on: page)
+        XCTAssertEqual(annotationCount, 3)
+    }
+
+    private func startSigning() throws -> PDFPage {
+        try signatureStore.save(SignatureSample.image)
+        viewModel.toggleTool(.sign)
+        return try XCTUnwrap(document.page(at: 0))
     }
 
     private var annotationCount: Int {

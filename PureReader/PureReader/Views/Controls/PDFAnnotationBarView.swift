@@ -19,14 +19,19 @@ struct PDFAnnotationBarView: View {
                 toolButton("Highlight", systemImage: "highlighter", tool: .highlight)
                 toolButton("Underline", systemImage: "underline", tool: .underline)
                 toolButton("Draw", systemImage: "scribble", tool: .draw)
-                colorMenu
+                toolButton("Sign", systemImage: "signature", tool: .sign)
+                if viewModel.tool == .sign {
+                    signatureMenu
+                } else {
+                    colorMenu
+                }
                 barButton("Undo", systemImage: "arrow.uturn.backward") { viewModel.undo() }
                     .disabled(viewModel.canUndo == false)
                 barButton("Redo", systemImage: "arrow.uturn.forward") { viewModel.redo() }
                     .disabled(viewModel.canRedo == false)
             }
             .frame(maxWidth: 480)
-            // Six names don't fit across an iPhone at the accessibility text sizes.
+            // Seven names don't fit across an iPhone at the accessibility text sizes.
             .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         }
         .padding(.vertical, 8)
@@ -64,6 +69,16 @@ struct PDFAnnotationBarView: View {
         .disabled(viewModel.tool == nil)
         .accessibilityLabel("Color")
         .accessibilityValue(viewModel.selectedColor.displayName)
+    }
+
+    private var signatureMenu: some View {
+        Menu {
+            Button("New Signature…", systemImage: "square.and.pencil") { viewModel.replaceSignature() }
+            Button("Delete Signature", systemImage: "trash", role: .destructive) { viewModel.deleteSignature() }
+        } label: {
+            barLabel("Options") { Image(systemName: "ellipsis.circle") }
+        }
+        .accessibilityLabel("Signature options")
     }
 
     private func barButton(_ title: LocalizedStringKey,

@@ -13,6 +13,7 @@ final class PDFDrawingOverlayProvider: NSObject, PDFPageOverlayViewProvider, PKC
     private static let canvasInkWidth = PDFAnnotationBuilder.inkLineWidth / 2
 
     var onStroke: (([PDFPageStroke]) -> Void)?
+    var onOverlayLayout: ((PDFDrawingOverlayView) -> Void)?
     var inkColor = UIColor.red {
         didSet {
             overlays.allObjects.forEach { $0.canvas?.tool = inkingTool }
@@ -42,11 +43,17 @@ final class PDFDrawingOverlayProvider: NSObject, PDFPageOverlayViewProvider, PKC
     func pdfView(_ view: PDFView, overlayViewFor page: PDFPage) -> UIView? {
         pdfView = view
         let overlay = PDFDrawingOverlayView(page: page)
+        overlay.onLayout = { [weak self] in self?.onOverlayLayout?($0) }
         overlays.add(overlay)
         if isDrawing {
             showCanvas(on: overlay)
         }
         return overlay
+    }
+
+    // PDFView throws overlays away as pages scroll off, and may briefly keep an old one.
+    func overlay(for page: PDFPage) -> PDFDrawingOverlayView? {
+        overlays.allObjects.first { $0.page === page && $0.window != nil }
     }
 
     func canvasViewDrawingDidChange(_ canvasView: PKCanvasView) {

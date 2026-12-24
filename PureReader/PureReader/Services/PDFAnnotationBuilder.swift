@@ -54,6 +54,15 @@ struct PDFAnnotationBuilder {
         return PDFPageAnnotation(page: stroke.page, annotation: annotation)
     }
 
+    func signatureAnnotation(with image: CGImage, at point: CGPoint, on page: PDFPage) -> PDFPageAnnotation {
+        let imageSize = CGSize(width: image.width, height: image.height)
+        let bounds = PDFSignatureLayout(page: page).startBounds(for: imageSize, centeredAt: point)
+        return PDFPageAnnotation(page: page,
+                                 annotation: PDFSignatureAnnotation(image: image,
+                                                                    bounds: bounds,
+                                                                    pageRotation: page.rotation))
+    }
+
     /*
      * PDFKit wants top left, top right, bottom left, bottom right as the reader sees the text, and underlines
      * the last two. Page coordinates ignore the page's rotation, so on a rotated page those are other corners.

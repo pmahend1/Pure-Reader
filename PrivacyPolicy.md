@@ -34,6 +34,10 @@ When you export pages as images, you can choose to save them to your photo libra
 
 Pure Reader stores one setting on your device: whether the Home screen shows your PDFs as a grid or a list.
 
+### 2.8 Signature
+
+If you sign a PDF, Pure Reader keeps a picture of your signature on your device so you can use it again. It is not included in device backups and is never sent anywhere. You can delete it in the app at any time. PDFs you have already signed keep the signature.
+
 ## 3. Security
 
 Because Pure Reader does not collect or transmit any data, your information never leaves your control.

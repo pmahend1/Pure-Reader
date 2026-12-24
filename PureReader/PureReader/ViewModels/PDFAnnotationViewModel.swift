@@ -4,6 +4,7 @@
 //
 
 import PDFKit
+import PencilKit
 import UIKit
 
 final class PDFAnnotationViewModel: BaseViewModel {
@@ -18,9 +19,11 @@ final class PDFAnnotationViewModel: BaseViewModel {
                                                                               .underline: .red,
                                                                               .draw: .red]
 
-    // One entry per user action; a mark over a page break adds an annotation to each page.
-    @Published private var appliedChanges = [[PDFPageAnnotation]]()
-    @Published private var undoneChanges = [[PDFPageAnnotation]]()
+    @Published private var appliedChanges = [PDFAnnotationChange]()
+    @Published private var undoneChanges = [PDFAnnotationChange]()
+
+    @Published private(set) var selectedSignature: PDFPageAnnotation?
+    @Published var isSignatureSheetPresented = false
 
     @Published private(set) var savedCopyName = ""
     @Published var isSavedAlertPresented = false
@@ -28,7 +31,10 @@ final class PDFAnnotationViewModel: BaseViewModel {
     @Published var isDiscardConfirmationPresented = false
 
     private let annotationBuilder = PDFAnnotationBuilder()
+    private let signatureRenderer = SignatureImageRenderer()
     private let copyService: PDFCopyService
+    private let signatureStore: SignatureStore
+    private var signature: UIImage?
 
     var selectedColor: PDFAnnotationColor {
         get { colors[tool ?? .highlight] ?? .yellow }
@@ -58,12 +64,21 @@ final class PDFAnnotationViewModel: BaseViewModel {
         return switch tool {
         case .highlight, .underline: String(localized: "Drag one finger over text. Scroll with two.")
         case .draw: String(localized: "Draw with one finger. Scroll with two.")
-        case nil: String(localized: "Tap a tool, then drag on the page.")
+        case .sign where selectedSignature != nil:
+            String(localized: "Drag to move or resize it. Tap elsewhere when done.")
+        case .sign: String(localized: "Tap where you want to sign.")
+        case nil: String(localized: "Tap a tool to start.")
         }
     }
 
-    init(copyService: PDFCopyService = PDFCopyService()) {
+    // Only signatures added since the last save can be adjusted. In the saved copy they're part of the PDF.
+    private var placedSignatures: [PDFPageAnnotation] {
+        appliedChanges.flatMap(\.addedAnnotations).filter { $0.annotation is PDFSignatureAnnotation }
+    }
+
+    init(copyService: PDFCopyService = PDFCopyService(), signatureStore: SignatureStore = SignatureStore()) {
         self.copyService = copyService
+        self.signatureStore = signatureStore
     }
 
     func startAnnotating() {
@@ -71,8 +86,13 @@ final class PDFAnnotationViewModel: BaseViewModel {
     }
 
     func toggleTool(_ tappedTool: PDFAnnotationTool) {
+        if tappedTool == .sign, hasSignature() == false {
+            isSignatureSheetPresented = true
+            return
+        }
         tool = tool == tappedTool ? nil : tappedTool
         hasMissedText = false
+        selectedSignature = nil
         // Text selected before the tool was tapped is marked up right away.
         if let selection {
             markUp(selection)
@@ -91,20 +111,66 @@ final class PDFAnnotationViewModel: BaseViewModel {
     // `strokes` are the parts of one drawn line. Pages it didn't touch have no paths.
     func addDrawing(_ strokes: [PDFPageStroke]) {
         guard isDrawing else { return }
-        apply(strokes
+        add(strokes
             .filter { $0.paths.isEmpty == false }
             .map { annotationBuilder.inkAnnotation(for: $0, color: selectedColor.uiColor) })
     }
 
+    // Selects the signature that was tapped. A tap beside the selected one only deselects it, so it can't add a second by accident.
+    func tapToSign(at point: CGPoint, on page: PDFPage) {
+        guard tool == .sign, let image = signature?.cgImage else { return }
+        if let tappedSignature = placedSignatures.last(where: { $0.page === page && $0.annotation.bounds.contains(point) }) {
+            selectedSignature = tappedSignature
+        } else if selectedSignature != nil {
+            selectedSignature = nil
+        } else {
+            let newSignature = annotationBuilder.signatureAnnotation(with: image, at: point, on: page)
+            add([newSignature])
+            selectedSignature = newSignature
+        }
+    }
+
+    func adjustSelectedSignature(from oldBounds: CGRect, to newBounds: CGRect) {
+        guard let selectedSignature, oldBounds != newBounds else { return }
+        perform(.adjustment(selectedSignature.annotation, from: oldBounds, to: newBounds))
+    }
+
+    func replaceSignature() {
+        selectedSignature = nil
+        isSignatureSheetPresented = true
+    }
+
+    // Signatures already on the page stay there.
+    func deleteSignature() {
+        guard (try? signatureStore.delete()) != nil else { return }
+        signature = nil
+        selectedSignature = nil
+        tool = nil
+    }
+
+    func finishSignature(_ drawing: PKDrawing) {
+        guard let image = signatureRenderer.image(of: drawing) else { return }
+        signature = image
+        // If this fails, the signature still works for this PDF, and the app asks for it again next time.
+        try? signatureStore.save(image)
+        isSignatureSheetPresented = false
+        if tool != .sign {
+            toggleTool(.sign)
+        }
+    }
+
     func undo() {
         guard let change = appliedChanges.popLast() else { return }
-        change.forEach { $0.removeFromPage() }
+        change.revert()
         undoneChanges.append(change)
+        if change.addedAnnotations.isEmpty == false {
+            selectedSignature = nil
+        }
     }
 
     func redo() {
         guard let change = undoneChanges.popLast() else { return }
-        change.forEach { $0.addToPage() }
+        change.apply()
         appliedChanges.append(change)
     }
 
@@ -128,9 +194,11 @@ final class PDFAnnotationViewModel: BaseViewModel {
     func saveCopy(of document: PDFDocument, originalName: String) async -> PDFFile? {
         guard canSave else { return nil }
         isSaving = true
+        selectedSignature = nil
+        let kind: PDFCopyKind = placedSignatures.isEmpty ? .annotated : .signed
         defer { isSaving = false }
         do {
-            let copy = PDFFile(url: try await copyService.saveAnnotatedCopy(of: document, originalName: originalName))
+            let copy = PDFFile(url: try await copyService.saveCopy(of: document, originalName: originalName, kind: kind))
             savedCopyName = copy.displayName
             isSavedAlertPresented = true
             stopAnnotating()
@@ -143,12 +211,21 @@ final class PDFAnnotationViewModel: BaseViewModel {
 
     private func markUp(_ text: PDFSelection) {
         guard let markup = tool?.textMarkup else { return }
-        apply(annotationBuilder.markupAnnotations(for: text, markup: markup, color: selectedColor.uiColor))
+        add(annotationBuilder.markupAnnotations(for: text, markup: markup, color: selectedColor.uiColor))
     }
 
-    private func apply(_ change: [PDFPageAnnotation]) {
-        guard change.isEmpty == false else { return }
-        change.forEach { $0.addToPage() }
+    private func hasSignature() -> Bool {
+        signature = signature ?? signatureStore.load()
+        return signature != nil
+    }
+
+    private func add(_ annotations: [PDFPageAnnotation]) {
+        guard annotations.isEmpty == false else { return }
+        perform(.addition(annotations))
+    }
+
+    private func perform(_ change: PDFAnnotationChange) {
+        change.apply()
         appliedChanges.append(change)
         undoneChanges = []
     }
@@ -158,6 +235,7 @@ final class PDFAnnotationViewModel: BaseViewModel {
         tool = nil
         hasMissedText = false
         selection = nil
+        selectedSignature = nil
         appliedChanges = []
         undoneChanges = []
     }

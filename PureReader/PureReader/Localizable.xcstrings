@@ -87,17 +87,6 @@
         }
       }
     },
-    "(annotated)" : {
-      "comment" : "Added to the file name of an annotated copy, as in Report (annotated).",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "(anotado)"
-          }
-        }
-      }
-    },
     "Annotate" : {
       "comment" : "Accessibility label of the button that starts annotating the PDF.",
       "localizations" : {
@@ -105,6 +94,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anotar"
+          }
+        }
+      }
+    },
+    "annotated" : {
+      "comment" : "Added to the file name of an annotated copy after an underscore, as in Report_annotated. No spaces.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "anotado"
           }
         }
       }
@@ -188,6 +188,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cancelar"
+          }
+        }
+      }
+    },
+    "Clear" : {
+      "comment" : "Clears the signature pad.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrar"
           }
         }
       }
@@ -292,6 +303,16 @@
         }
       }
     },
+    "Delete Signature" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eliminar firma"
+          }
+        }
+      }
+    },
     "Discard" : {
       "comment" : "Removes the annotations that haven't been saved.",
       "localizations" : {
@@ -330,6 +351,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Arrastra un dedo sobre el texto. Desplázate con dos."
+          }
+        }
+      }
+    },
+    "Drag to move or resize it. Tap elsewhere when done." : {
+      "comment" : "Hint above the annotation tools while a signature is selected.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrástrala o cambia su tamaño. Toca fuera al terminar."
           }
         }
       }
@@ -507,6 +539,16 @@
         }
       }
     },
+    "New Signature…" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nueva firma…"
+          }
+        }
+      }
+    },
     "Next match" : {
       "comment" : "Accessibility label of the search button that goes to the next match.",
       "localizations" : {
@@ -585,6 +627,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Abrir un archivo PDF"
+          }
+        }
+      }
+    },
+    "Options" : {
+      "comment" : "Label of the menu for replacing or deleting the signature.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opciones"
           }
         }
       }
@@ -762,6 +815,49 @@
         }
       }
     },
+    "Sign" : {
+      "comment" : "Label of the tool that puts the user's signature on a page.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Firmar"
+          }
+        }
+      }
+    },
+    "Signature options" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opciones de la firma"
+          }
+        }
+      }
+    },
+    "Signature pad" : {
+      "comment" : "Read by VoiceOver for the area where the user draws a signature.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Área para firmar"
+          }
+        }
+      }
+    },
+    "signed" : {
+      "comment" : "Added to the file name of a signed copy after an underscore, as in Report_signed. No spaces.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "firmado"
+          }
+        }
+      }
+    },
     "Something went wrong. Try again." : {
       "localizations" : {
         "es" : {
@@ -829,13 +925,24 @@
         }
       }
     },
-    "Tap a tool, then drag on the page." : {
-      "comment" : "Hint above the annotation tools.",
+    "Tap a tool to start." : {
+      "comment" : "Hint above the annotation tools when none is on.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toca una herramienta y arrastra sobre la página."
+            "value" : "Toca una herramienta para empezar."
+          }
+        }
+      }
+    },
+    "Tap where you want to sign." : {
+      "comment" : "Hint above the annotation tools while signing.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca donde quieras firmar."
           }
         }
       }
@@ -857,6 +964,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este dispositivo no es compatible con Apple Intelligence."
+          }
+        }
+      }
+    },
+    "This is a picture of your signature, not a certificate-based digital signature. It's kept only on this device." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es una imagen de tu firma, no una firma digital basada en certificados. Se guarda solo en este dispositivo."
           }
         }
       }
@@ -952,6 +1069,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "«%@» está en la pantalla de inicio. El PDF original no se modificó."
+          }
+        }
+      }
+    },
+    "Your Signature" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu firma"
           }
         }
       }
